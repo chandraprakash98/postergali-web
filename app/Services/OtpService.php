@@ -12,8 +12,13 @@ use RuntimeException;
 
 class OtpService
 {
-    public function send(string $mobile): OtpVerification
+    public function send(string $mobile): ?OtpVerification
     {
+        $testBypass = $this->testBypassCredentials();
+        if ($testBypass !== null && hash_equals($testBypass['mobile'], $mobile)) {
+            return null;
+        }
+
         $code = $this->generateCode();
         $expiresAt = now()->addMinutes((int) config('otp.expiry_minutes', 5));
 
@@ -56,6 +61,11 @@ class OtpService
 
     public function verify(string $mobile, string $code): bool
     {
+        $testBypass = $this->testBypassCredentials();
+        if ($testBypass !== null && hash_equals($testBypass['mobile'], $mobile)) {
+            return hash_equals($testBypass['code'], $code);
+        }
+
         return DB::transaction(function () use ($mobile, $code): bool {
             $verification = OtpVerification::where('mobile', $mobile)
                 ->whereNull('verified_at')
@@ -77,6 +87,25 @@ class OtpService
 
             return true;
         });
+    }
+
+    /**
+     * @return array{mobile: string, code: string}|null
+     */
+    private function testBypassCredentials(): ?array
+    {
+        if (!config('otp.test_bypass_enabled', false)) {
+            return null;
+        }
+
+        $mobile = preg_replace('/\D/', '', (string) config('otp.test_bypass_mobile', ''));
+        $code = (string) config('otp.test_bypass_code', '');
+
+        if (!preg_match('/^\d{7,15}$/', $mobile) || !preg_match('/^\d{4}$/', $code)) {
+            throw new RuntimeException('OTP test bypass is enabled but its phone number or code is invalid.');
+        }
+
+        return ['mobile' => $mobile, 'code' => $code];
     }
 
     protected function generateCode(): string

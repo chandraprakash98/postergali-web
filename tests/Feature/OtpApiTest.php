@@ -75,4 +75,63 @@ class OtpApiTest extends TestCase
             'otp' => '2626',
         ])->assertStatus(422)->assertJsonValidationErrors(['otp']);
     }
+
+    public function test_configured_test_bypass_skips_sending_and_only_accepts_its_fixed_code(): void
+    {
+        config([
+            'otp.test_bypass_enabled' => true,
+            'otp.test_bypass_mobile' => '7778889999',
+            'otp.test_bypass_code' => '1234',
+        ]);
+        Http::fake();
+
+        $this->postJson('/api/v1/auth/otp/send', ['mobile' => '7778889999'])
+            ->assertOk()
+            ->assertJson(['success' => true, 'message' => 'OTP sent successfully.']);
+
+        Http::assertNothingSent();
+        $this->assertDatabaseCount('otp_verifications', 0);
+
+        $existingVerification = OtpVerification::create([
+            'mobile' => '7778889999',
+            'code_hash' => Hash::make('9999'),
+            'expires_at' => now()->addMinutes(5),
+        ]);
+
+        $this->postJson('/api/v1/auth/otp/verify', [
+            'mobile' => '7778889999',
+            'otp' => '9999',
+        ])->assertStatus(422)->assertJsonValidationErrors(['otp']);
+
+        $this->postJson('/api/v1/auth/otp/verify', [
+            'mobile' => '7778889999',
+            'otp' => '1234',
+        ])->assertOk()->assertJson(['success' => true]);
+
+        $this->assertDatabaseCount('customers', 1);
+        $this->assertNull($existingVerification->fresh()->verified_at);
+    }
+
+    public function test_test_bypass_is_inactive_unless_explicitly_enabled(): void
+    {
+        config([
+            'otp.test_bypass_enabled' => false,
+            'otp.test_bypass_mobile' => '7778889999',
+            'otp.test_bypass_code' => '1234',
+        ]);
+        Http::fake([
+            '*' => Http::response([
+                'isSuccess' => true,
+                'data' => 'test-provider-token',
+            ]),
+        ]);
+
+        $this->postJson('/api/v1/auth/otp/send', ['mobile' => '7778889999'])->assertOk();
+
+        Http::assertSent(fn ($request): bool => $request->data()['dest'] === '7778889999');
+        $this->assertDatabaseHas('otp_verifications', [
+            'mobile' => '7778889999',
+            'provider_token' => 'test-provider-token',
+        ]);
+    }
 }
