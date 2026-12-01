@@ -1,87 +1,19 @@
 .poster-feed-page {
     min-height: 100vh;
-    background: #fffdf7;
+    background-color: #faf8e9;
+    background-image:
+        linear-gradient(rgba(250, 248, 233, .94), rgba(250, 248, 233, .94)),
+        url('/images/walltexure.jpg');
+    background-position: center top;
+    background-size: cover;
+    background-attachment: fixed;
     color: #24231f;
     font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-}
-
-.poster-feed-page .navbar .logo-wrap {
-    transform: none;
-}
-
-.poster-feed-page .navbar .logo-image {
-    width: 138px;
 }
 
 .poster-feed-page .nav-links a[aria-current="page"] {
     color: #c95f0e;
     font-weight: 700;
-}
-
-.feed-location-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 18px max(24px, calc((100% - 1180px) / 2));
-    border-bottom: 1px solid #ebe5d7;
-    background: #faf8e9;
-}
-
-.feed-eyebrow {
-    color: #9c511b;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .14em;
-}
-
-.feed-location-bar h1 {
-    margin: 3px 0;
-    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
-    font-size: clamp(23px, 3vw, 32px);
-    font-weight: 800;
-    line-height: 1.1;
-}
-
-.feed-location-bar p {
-    margin: 0;
-    color: #666257;
-    font-size: 12px;
-}
-
-.feed-location-controls {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #5a574e;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.feed-location-controls select {
-    min-height: 40px;
-    padding: 0 28px 0 12px;
-    border: 1px solid #e8e2d5;
-    border-radius: 9px;
-    color: #24231f;
-    background: white;
-    font: inherit;
-}
-
-.feed-location-button {
-    min-height: 40px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 9px;
-    color: #fff;
-    background: #c95f0e;
-    font: inherit;
-    cursor: pointer;
-}
-
-.feed-location-button:disabled {
-    cursor: wait;
-    opacity: .65;
 }
 
 .feed-content {
@@ -95,7 +27,21 @@
     align-items: center;
     justify-content: space-between;
     gap: 18px;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
+}
+
+.feed-heading-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.feed-heading {
+    margin: 0;
+    color: #24231f;
+    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
 }
 
 .feed-filters {
@@ -201,12 +147,12 @@
 .poster-art {
     position: relative;
     display: flex;
-    min-height: 390px;
+    min-height: 360px;
     overflow: hidden;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 29px 24px 21px;
+    padding: 25px 22px 18px;
     isolation: isolate;
     text-align: center;
     background-color: #78c8df;
@@ -381,6 +327,30 @@
     display: none;
 }
 
+.feed-load-more {
+    display: block;
+    min-height: 44px;
+    margin: 30px auto 0;
+    padding: 0 22px;
+    border: 1px solid #c95f0e;
+    border-radius: 999px;
+    color: #fff;
+    background: #c95f0e;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.feed-load-more[hidden] {
+    display: none;
+}
+
+.feed-load-more:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
 .poster-detail-dialog {
     position: fixed;
     width: min(430px, calc(100% - 32px));
@@ -497,10 +467,6 @@
         display: flex;
     }
 
-    .poster-feed-page .navbar .btn-download {
-        display: none;
-    }
-
     .feed-content {
         width: min(720px, calc(100% - 36px));
     }
@@ -512,26 +478,6 @@
 }
 
 @media (max-width: 600px) {
-    .feed-location-bar {
-        align-items: stretch;
-        flex-direction: column;
-        gap: 14px;
-        padding: 16px 14px;
-    }
-
-    .feed-location-bar p {
-        font-size: 11px;
-    }
-
-    .feed-location-controls {
-        display: grid;
-        grid-template-columns: auto 1fr;
-    }
-
-    .feed-location-button {
-        grid-column: 1 / -1;
-    }
-
     .feed-content {
         width: calc(100% - 28px);
         padding-top: 22px;
@@ -544,6 +490,16 @@
         margin-bottom: 20px;
     }
 
+    .feed-heading-wrap {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .feed-heading {
+        font-size: 25px;
+    }
+
     .feed-search {
         width: 100%;
     }
@@ -554,7 +510,7 @@
     }
 
     .poster-art {
-        min-height: 380px;
+        min-height: 350px;
         padding-inline: 32px;
     }
 

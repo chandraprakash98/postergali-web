@@ -13,7 +13,7 @@
 <body class="poster-feed-page">
     <nav class="navbar" id="navbar">
         <div class="logo-wrap">
-            <a href="{{ url('/') }}" aria-label="PosterGali Home">
+            <a href="{{ url('/') }}#hero" aria-label="PosterGali Home" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
                 <img class="logo-image" src="{{ asset('images/logo.png') }}" alt="PosterGali">
             </a>
         </div>
@@ -26,7 +26,7 @@
             <a href="{{ url('/') }}#contact">Contact</a>
         </div>
         <div class="nav-actions">
-            <a href="https://play.google.com/store/apps/details?id=com.postergali.postergali" class="btn-download" target="_blank" rel="noopener noreferrer">Download Now</a>
+            <a href="{{ url('/') }}#download" class="btn-download" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Download Now</a>
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" type="button" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
@@ -48,35 +48,20 @@
                 <a href="{{ url('/') }}#company">Company</a>
                 <a href="{{ url('/') }}#contact">Contact</a>
             </div>
-            <a href="https://play.google.com/store/apps/details?id=com.postergali.postergali" class="drawer-download-btn" target="_blank" rel="noopener noreferrer">Download Now</a>
+            <a href="{{ url('/') }}#download" class="drawer-download-btn">Download Now</a>
         </div>
     </div>
 
     <main>
-        <section class="feed-location-bar" aria-labelledby="feedTitle">
-            <div>
-                <span class="feed-eyebrow">POSTERGALI · NEARBY</span>
-                <h1 id="feedTitle">Local posters</h1>
-                <p id="locationMessage" role="status">Use your location to find jobs and offers around you.</p>
-            </div>
-            <div class="feed-location-controls">
-                <label for="radiusSelect">Within</label>
-                <select id="radiusSelect">
-                    <option value="5">5 km</option>
-                    <option value="10" selected>10 km</option>
-                    <option value="20">20 km</option>
-                    <option value="50">50 km</option>
-                </select>
-                <button class="feed-location-button" id="useLocation" type="button">Use my location</button>
-            </div>
-        </section>
-
         <section class="feed-content" aria-label="Local poster feed">
             <div class="feed-toolbar">
-                <div class="feed-filters" aria-label="Filter posters">
-                    <button class="feed-filter is-selected" type="button" data-type="all" aria-pressed="true">All posters</button>
-                    <button class="feed-filter" type="button" data-type="job" aria-pressed="false">Jobs</button>
-                    <button class="feed-filter" type="button" data-type="offer" aria-pressed="false">Offers</button>
+                <div class="feed-heading-wrap">
+                    <h1 class="feed-heading">Poster Feed</h1>
+                    <div class="feed-filters" aria-label="Filter posters">
+                        <button class="feed-filter is-selected" type="button" data-type="all" aria-pressed="true">All posters</button>
+                        <button class="feed-filter" type="button" data-type="job" aria-pressed="false">Jobs</button>
+                        <button class="feed-filter" type="button" data-type="offer" aria-pressed="false">Offers</button>
+                    </div>
                 </div>
                 <form class="feed-search" id="posterSearchForm" role="search">
                     <label class="sr-only" for="posterSearch">Search posters</label>
@@ -87,8 +72,9 @@
                 </form>
             </div>
 
-            <p class="feed-message" id="feedMessage" role="status">Allow location access to load nearby posters.</p>
+            <p class="feed-message" id="feedMessage" role="status">Loading posters…</p>
             <div class="poster-grid" id="posterGrid" aria-live="polite"></div>
+            <button class="feed-load-more" id="loadMorePosters" type="button" hidden>Load more posters</button>
         </section>
     </main>
 
@@ -124,18 +110,18 @@
         document.getElementById('drawerClose').addEventListener('click', closeDrawer);
         document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
 
-        const nearbyUrl = @json(route('poster-feed.nearby'));
-        const locationMessage = document.getElementById('locationMessage');
+        const postsUrl = @json(route('poster-feed.posts'));
         const feedMessage = document.getElementById('feedMessage');
-        const useLocationButton = document.getElementById('useLocation');
-        const radiusSelect = document.getElementById('radiusSelect');
         const posterGrid = document.getElementById('posterGrid');
         const posterSearch = document.getElementById('posterSearch');
         const posterDialog = document.getElementById('posterDialog');
-        let currentLocation = null;
+        const loadMoreButton = document.getElementById('loadMorePosters');
         let posters = [];
         let selectedType = 'all';
-        let searchTerm = '';
+        let currentPage = 0;
+        let hasMore = false;
+        let activeRequest = null;
+        let searchTimer = null;
 
         function addText(parent, tagName, className, value) {
             const element = document.createElement(tagName);
@@ -179,14 +165,14 @@
             const footer = document.createElement('span');
             footer.className = 'poster-art-bottom';
             addText(footer, 'span', isJob ? 'job-label' : 'offer-label', isJob ? 'JOB' : 'OFFER');
-            addText(footer, 'span', 'poster-distance', `${Number(poster.distance_km).toFixed(1)} km · ${poster.city}`);
+            addText(footer, 'span', 'poster-distance', poster.city);
             art.appendChild(footer);
             card.appendChild(art);
 
             const meta = document.createElement('span');
             meta.className = 'feed-poster-meta';
             addText(meta, 'span', 'poster-category', poster.category?.replaceAll('_', ' ') || (isJob ? 'Job opportunity' : 'Special offer'));
-            addText(meta, 'span', 'poster-meta-distance', `${Number(poster.distance_km).toFixed(1)} km away`);
+            addText(meta, 'span', 'poster-meta-location', poster.city);
             card.appendChild(meta);
             return card;
         }
@@ -196,8 +182,7 @@
             document.getElementById('dialogType').textContent = isJob ? 'JOB POSTER' : 'OFFER POSTER';
             document.getElementById('dialogBusiness').textContent = poster.business_name;
             document.getElementById('dialogTitle').textContent = poster.title;
-            document.getElementById('dialogMeta').textContent =
-                `${isJob ? 'Job' : 'Offer'} · ${poster.city} · ${Number(poster.distance_km).toFixed(1)} km away`;
+            document.getElementById('dialogMeta').textContent = `${isJob ? 'Job' : 'Offer'} · ${poster.city}`;
             document.getElementById('dialogMap').href =
                 `https://www.google.com/maps/search/?api=1&query=${poster.latitude},${poster.longitude}`;
 
@@ -209,97 +194,78 @@
         }
 
         function renderPosters() {
-            const query = searchTerm.toLocaleLowerCase();
-            const filtered = posters.filter((poster) => {
-                const matchesType = selectedType === 'all' || poster.type === selectedType;
-                const searchableText = [
-                    poster.business_name,
-                    poster.title,
-                    poster.category,
-                    poster.city,
-                ].filter(Boolean).join(' ').toLocaleLowerCase();
-                return matchesType && searchableText.includes(query);
-            });
-
-            posterGrid.replaceChildren(...filtered.map(createPosterCard));
-            if (posters.length && !filtered.length) {
-                feedMessage.textContent = 'No nearby posters match your filters.';
-            } else if (posters.length) {
-                feedMessage.textContent = `Showing ${filtered.length} poster${filtered.length === 1 ? '' : 's'} within ${radiusSelect.value} km.`;
-            }
+            posterGrid.replaceChildren(...posters.map((poster, index) => createPosterCard(poster, index)));
+            loadMoreButton.hidden = !hasMore;
+            feedMessage.textContent = posters.length
+                ? `Showing ${posters.length} poster${posters.length === 1 ? '' : 's'}.`
+                : noPostersMessage();
         }
 
-        async function fetchNearbyPosters() {
-            if (!currentLocation) return;
+        function noPostersMessage() {
+            return selectedType !== 'all' || posterSearch.value.trim()
+                ? 'No posters match this search or filter.'
+                : 'No active jobs or offers found.';
+        }
 
-            useLocationButton.disabled = true;
-            feedMessage.textContent = 'Finding nearby jobs and offers…';
+        async function fetchPosters({ append = false } = {}) {
+            activeRequest?.abort();
+            const request = new AbortController();
+            activeRequest = request;
+
+            if (!append) {
+                posters = [];
+                currentPage = 0;
+                posterGrid.replaceChildren();
+            }
+
+            feedMessage.textContent = append ? 'Loading more posters…' : 'Loading posters…';
+            loadMoreButton.disabled = true;
             const params = new URLSearchParams({
-                latitude: currentLocation.latitude,
-                longitude: currentLocation.longitude,
-                radius: radiusSelect.value,
+                type: selectedType,
+                page: String(append ? currentPage + 1 : 1),
             });
+            const searchTerm = posterSearch.value.trim();
+            if (searchTerm) params.set('q', searchTerm);
 
             try {
-                const response = await fetch(`${nearbyUrl}?${params}`, {
+                const response = await fetch(`${postsUrl}?${params}`, {
                     headers: { Accept: 'application/json' },
+                    signal: request.signal,
                 });
                 if (!response.ok) {
-                    throw new Error(`Could not load nearby posters (HTTP ${response.status}).`);
+                    throw new Error(`Could not load posters (HTTP ${response.status}).`);
                 }
 
                 const result = await response.json();
-                posters = result.data;
+                if (activeRequest !== request) return;
+
+                posters = append ? posters.concat(result.data) : result.data;
+                currentPage = result.pagination.current_page;
+                hasMore = result.pagination.has_more;
                 renderPosters();
-                locationMessage.textContent = `Location enabled · searching within ${result.radius_km} km`;
-                if (!posters.length) {
-                    feedMessage.textContent = `No live jobs or offers found within ${result.radius_km} km. Try a wider radius.`;
-                }
+                feedMessage.textContent = posters.length
+                    ? `Showing ${posters.length} of ${result.pagination.total} poster${result.pagination.total === 1 ? '' : 's'}.`
+                    : noPostersMessage();
             } catch (error) {
-                console.error('Unable to fetch nearby posters:', error);
-                feedMessage.textContent = error.message || 'Unable to load nearby posters. Please try again.';
+                if (error.name !== 'AbortError') {
+                    console.error('Unable to fetch posters:', error);
+                    feedMessage.textContent = error.message || 'Unable to load posters. Please try again.';
+                }
             } finally {
-                useLocationButton.disabled = false;
+                if (activeRequest === request) {
+                    loadMoreButton.disabled = false;
+                }
             }
         }
 
-        function requestLocation() {
-            if (!navigator.geolocation) {
-                locationMessage.textContent = 'Location is not supported by this browser.';
-                return;
-            }
-
-            useLocationButton.disabled = true;
-            locationMessage.textContent = 'Requesting your location…';
-            navigator.geolocation.getCurrentPosition(
-                async ({ coords }) => {
-                    currentLocation = {
-                        latitude: coords.latitude,
-                        longitude: coords.longitude,
-                    };
-                    locationMessage.textContent = 'Location found. Loading nearby posters…';
-                    await fetchNearbyPosters();
-                },
-                (error) => {
-                    useLocationButton.disabled = false;
-                    const messages = {
-                        1: 'Location permission was denied. Allow location access in your browser to find nearby posters.',
-                        2: 'Your location could not be determined. Check your device location settings and try again.',
-                        3: 'Location request timed out. Please try again.',
-                    };
-                    locationMessage.textContent = messages[error.code] || 'Unable to get your location. Please try again.';
-                },
-                { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
-            );
-        }
-
-        useLocationButton.addEventListener('click', requestLocation);
-        radiusSelect.addEventListener('change', fetchNearbyPosters);
-        posterSearch.addEventListener('input', (event) => {
-            searchTerm = event.target.value.trim();
-            if (posters.length) renderPosters();
+        document.getElementById('posterSearchForm').addEventListener('submit', (event) => {
+            event.preventDefault();
+            fetchPosters();
         });
-        document.getElementById('posterSearchForm').addEventListener('submit', (event) => event.preventDefault());
+        posterSearch.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => fetchPosters(), 250);
+        });
         document.querySelectorAll('.feed-filter').forEach((button) => {
             button.addEventListener('click', () => {
                 selectedType = button.dataset.type;
@@ -308,11 +274,12 @@
                     filter.classList.toggle('is-selected', isSelected);
                     filter.setAttribute('aria-pressed', String(isSelected));
                 });
-                if (posters.length) renderPosters();
+                fetchPosters();
             });
         });
-
+        loadMoreButton.addEventListener('click', () => fetchPosters({ append: true }));
         document.getElementById('closePosterDialog').addEventListener('click', () => posterDialog.close());
+        fetchPosters();
     </script>
 </body>
 </html>

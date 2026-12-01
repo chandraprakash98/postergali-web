@@ -11,7 +11,7 @@ Route::get('/', function () {
 
 Route::post('/contact-us', [ContactUsController::class, 'store'])->name('contact-us.store');
 
-Route::get('/poster-feed/nearby', [PosterFeedController::class, 'nearby'])->name('poster-feed.nearby');
+Route::get('/poster-feed/posts', [PosterFeedController::class, 'posts'])->name('poster-feed.posts');
 Route::get('/poster-feed', [PosterFeedController::class, 'index'])->name('poster-feed');
 
 Route::get('/privacy-policy', function () {

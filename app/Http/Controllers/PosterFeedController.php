@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Job;
 use App\Models\Offer;
-use App\Services\LocationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class PosterFeedController extends Controller
@@ -15,86 +15,69 @@ class PosterFeedController extends Controller
         return view('poster-feed');
     }
 
-    public function nearby(Request $request)
+    public function posts(Request $request)
     {
         $filters = $request->validate([
-            'latitude' => ['required', 'numeric', 'between:-90,90'],
-            'longitude' => ['required', 'numeric', 'between:-180,180'],
-            'radius' => ['sometimes', 'numeric', 'min:1', 'max:50'],
             'type' => ['sometimes', 'in:all,job,offer'],
+            'q' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'page' => ['sometimes', 'integer', 'min:1'],
         ]);
 
-        $latitude = (float) $filters['latitude'];
-        $longitude = (float) $filters['longitude'];
-        $radius = (float) ($filters['radius'] ?? 10);
         $type = $filters['type'] ?? 'all';
-        $posters = collect();
+        $jobs = Job::query()
+            ->active()
+            ->selectRaw("'job' as type, id, business_name, job_role as title, job_type as category, salary as highlight, city, latitude, longitude, phone_number as phone, created_at, null as media")
+            ->toBase();
 
-        if ($type === 'all' || $type === 'job') {
-            $jobs = Job::nearby($latitude, $longitude, $radius)
-                ->active()
-                ->addSelect('phone_number')
-                ->get()
-                ->map(fn (Job $job) => [
-                    'type' => 'job',
-                    'id' => $job->id,
-                    'business_name' => $job->business_name,
-                    'title' => $job->job_role,
-                    'category' => $job->job_type,
-                    'highlight' => $job->salary,
-                    'city' => $job->city,
-                    'latitude' => (float) $job->latitude,
-                    'longitude' => (float) $job->longitude,
-                    'phone' => $job->phone_number,
-                    'distance_km' => LocationService::calculateDistance(
-                        $latitude,
-                        $longitude,
-                        (float) $job->latitude,
-                        (float) $job->longitude
-                    ),
-                ]);
+        $offers = Offer::query()
+            ->active()
+            ->selectRaw("'offer' as type, id, business_name, offer_details as title, offer_type as category, null as highlight, city, latitude, longitude, mobile_number as phone, created_at, media")
+            ->toBase();
 
-            $posters = $posters->concat($jobs);
+        $query = DB::query()->fromSub($jobs->unionAll($offers), 'posters');
+
+        if ($type !== 'all') {
+            $query->where('type', $type);
         }
 
-        if ($type === 'all' || $type === 'offer') {
-            $offers = Offer::nearby($latitude, $longitude, $radius)
-                ->active()
-                ->addSelect('mobile_number', 'media', 'amount')
-                ->get()
-                ->map(function (Offer $offer) use ($latitude, $longitude) {
-                    $imagePath = $offer->media['images'][0] ?? null;
+        $search = trim($filters['q'] ?? '');
+        if ($search !== '') {
+            $query->where(function ($searchQuery) use ($search) {
+                $searchQuery
+                    ->where('business_name', 'like', "%{$search}%")
+                    ->orWhere('title', 'like', "%{$search}%")
+                    ->orWhere('category', 'like', "%{$search}%")
+                    ->orWhere('city', 'like', "%{$search}%");
+            });
+        }
 
-                    return [
-                        'type' => 'offer',
-                        'id' => $offer->id,
-                        'business_name' => $offer->business_name,
-                        'title' => $offer->offer_details,
-                        'category' => $offer->offer_type,
-                        'highlight' => $offer->amount,
-                        'city' => $offer->city,
-                        'latitude' => (float) $offer->latitude,
-                        'longitude' => (float) $offer->longitude,
-                        'phone' => $offer->mobile_number,
-                        'image_url' => $imagePath ? Storage::disk('public')->url($imagePath) : null,
-                        'distance_km' => LocationService::calculateDistance(
-                            $latitude,
-                            $longitude,
-                            (float) $offer->latitude,
-                            (float) $offer->longitude
-                        ),
-                    ];
-                });
+        $perPage = 24;
+        $page = (int) ($filters['page'] ?? 1);
+        $total = (clone $query)->count();
+        $posters = (clone $query)
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->orderByDesc('type')
+            ->offset(($page - 1) * $perPage)
+            ->limit($perPage)
+            ->get();
 
-            $posters = $posters->concat($offers);
+        foreach ($posters as $poster) {
+            $media = is_string($poster->media) ? json_decode($poster->media, true) : [];
+            $imagePath = is_array($media) ? ($media['images'][0] ?? null) : null;
+            $poster->image_url = $imagePath ? Storage::disk('public')->url($imagePath) : null;
+            unset($poster->media);
         }
 
         return response()->json([
-            'data' => $posters
-                ->filter(fn (array $poster) => $poster['distance_km'] <= $radius)
-                ->sortBy('distance_km')
-                ->values(),
-            'radius_km' => $radius,
+            'data' => $posters,
+            'pagination' => [
+                'total' => $total,
+                'per_page' => $perPage,
+                'current_page' => $page,
+                'last_page' => max(1, (int) ceil($total / $perPage)),
+                'has_more' => $page * $perPage < $total,
+            ],
         ]);
     }
 }
