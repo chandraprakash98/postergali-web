@@ -173,7 +173,7 @@ class PosterFeedTest extends TestCase
         $response->assertSee('dialogPosterPreview');
         $response->assertSee('dialogLocation');
         $response->assertSee('Open in Maps');
-        $response->assertSee('Call poster');
-        $response->assertSee('Poster Feed');
+        $response->assertSee('Call');
+        $response->assertSee('Poster Wall');
     }
 }

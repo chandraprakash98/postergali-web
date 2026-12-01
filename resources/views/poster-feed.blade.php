@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poster Feed | PosterGali</title>
-    <meta name="description" content="Explore local jobs, offers and business promotions on the PosterGali poster feed.">
+    <title>Poster Wall | PosterGali</title>
+    <meta name="description" content="Explore local jobs, offers and business promotions on the PosterGali poster wall.">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
         <div class="nav-links">
             <a href="{{ url('/') }}#hero">Home</a>
             <a href="{{ url('/') }}#why-postergali">Features</a>
-            <a href="{{ route('poster-feed') }}" aria-current="page">Poster Feed</a>
+            <a href="{{ route('poster-feed') }}" aria-current="page">Poster Wall</a>
             <a href="{{ url('/') }}#faq">FAQ</a>
             <a href="{{ url('/') }}#company">Company</a>
             <a href="{{ url('/') }}#contact">Contact</a>
@@ -46,7 +46,7 @@
             <div class="drawer-links">
                 <a href="{{ url('/') }}#hero">Home</a>
                 <a href="{{ url('/') }}#why-postergali">Features</a>
-                <a href="{{ route('poster-feed') }}">Poster Feed</a>
+                <a href="{{ route('poster-feed') }}">Poster Wall</a>
                 <a href="{{ url('/') }}#faq">FAQ</a>
                 <a href="{{ url('/') }}#company">Company</a>
                 <a href="{{ url('/') }}#contact">Contact</a>
@@ -59,7 +59,7 @@
         <section class="feed-content" aria-label="Local poster feed">
             <div class="feed-toolbar">
                 <div class="feed-heading-wrap">
-                    <h1 class="feed-heading">Poster Feed</h1>
+                    <h1 class="feed-heading">Poster Wall</h1>
                     <div class="feed-filters" aria-label="Filter posters">
                         <button class="feed-filter is-selected" type="button" data-type="all" aria-pressed="true">All posters</button>
                         <button class="feed-filter" type="button" data-type="job" aria-pressed="false">Jobs</button>
@@ -88,7 +88,7 @@
         <p class="poster-dialog-location" id="dialogLocation"></p>
         <div class="poster-dialog-actions">
             <a class="poster-map-action" id="dialogMap" href="#" target="_blank" rel="noopener noreferrer">Open in Maps</a>
-            <a class="poster-call-action" id="dialogCall" href="#">Call poster</a>
+            <a class="poster-call-action" id="dialogCall" href="#">Call</a>
         </div>
     </dialog>
 
@@ -172,6 +172,9 @@
             document.getElementById('dialogBusiness').textContent = poster.business_name;
             const preview = document.getElementById('dialogPosterPreview');
             preview.className = `poster-dialog-preview poster-${poster.type} poster-style-${index % 6}`;
+            const posterSize = art.getBoundingClientRect();
+            preview.style.width = `${posterSize.width}px`;
+            preview.style.height = `${posterSize.height}px`;
             preview.replaceChildren(art.cloneNode(true));
             document.getElementById('dialogLocation').textContent =
                 `Location: ${poster.city || 'Not provided'}`;

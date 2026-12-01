@@ -30,7 +30,7 @@
         <div class="nav-links">
             <a href="/#hero">Home</a>
             <a href="/#why-postergali">Features</a>
-            <a href="{{ route('poster-feed') }}">Poster Feed</a>
+            <a href="{{ route('poster-feed') }}">Poster Wall</a>
             <a href="/#faq">FAQ</a>
             <a href="/#company">Company</a>
             <a href="/#contact">Contact</a>
