@@ -13,21 +13,30 @@
 
     <meta name="robots" content="index, follow">
 
+    <link rel="stylesheet" href="{{ asset('css/styles.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('css/desktop.css') }}?v={{ time() }}" media="(min-width: 901px)">
     <link rel="stylesheet" href="{{ asset('css/privacy-policy.css') }}">
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="header-container">
-            <a href="/" class="brand" aria-label="PosterGali Home">
-                Poster<span>Gali</span>
-            </a>
-
-            <a href="/" class="back-home">
-                ← Back to Home
+    <nav class="navbar" id="navbar">
+        <div class="logo-wrap">
+            <a href="/" aria-label="PosterGali Home" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                <img class="logo-image" src="{{ asset('images/logo.png') }}" alt="PosterGali">
             </a>
         </div>
-    </header>
+        <div class="nav-links">
+            <a href="/#hero">Home</a>
+            <a href="/#why-postergali">Features</a>
+            <a href="{{ route('poster-feed') }}">Poster Feed</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/#company">Company</a>
+            <a href="/#contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="/#download" class="btn-download" style="text-decoration: none;">Download Now</a>
+        </div>
+    </nav>
 
     <main>
         <section class="privacy-hero">

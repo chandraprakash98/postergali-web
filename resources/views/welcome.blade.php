@@ -85,6 +85,7 @@
     <div class="nav-links">
         <a href="#hero">Home</a>
         <a href="#why-postergali">Features</a>
+        <a href="{{ route('poster-feed') }}">Poster Feed</a>
         <a href="#faq">FAQ</a>
         <a href="#company">Company</a>
         <a href="#contact">Contact</a>
@@ -613,7 +614,7 @@
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                PosterGali is a hyperlocal discovery platform where people and businesses of every size can post digital posters for jobs, offers, services and opportunities. Inspired by the simplicity of street posters, PosterGali helps local communities discover what matters nearby.
+                PosterGali is a hyperlocal discovery platform where people and businesses can share digital posters for jobs, offers, services and opportunities happening around them. Inspired by the simplicity of street posters, PosterGali helps local communities discover what matters nearby.
             </div>
         </div>
 
@@ -623,7 +624,7 @@
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                Anyone and everyone! Shop owners, job seekers, students, freelancers, or anyone looking to promote something locally within their area or city.
+                Anyone &amp; Everyone! Shop owners, job seekers, students, freelancers, or anyone looking to promote something locally within your area or city.
             </div>
         </div>
 
@@ -633,7 +634,7 @@
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                Yes, browsing is free. Creating and publishing a poster has a nominal fee based on the duration.
+                Yes! Browsing posters is completely free. Every new user also receives complimentary poster credits to create and publish posters without spending any money. Once these credits are exhausted, you can purchase additional credits through the app.
             </div>
         </div>
 
@@ -644,7 +645,7 @@
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                Simply click the “+” button on the Poster Wall screen to create a poster. You’ll be redirected to our chatbot, PosterMan, where you can add details like the headline, business name, phone number and location. Select a poster plan and make your payment to publish—it takes less than 2 minutes.
+                Simply click on the '+' button in the bottom navigation bar to create your first poster. Add details like headline, business name, phone number and location. Review the order summary and use your available poster credits to publish. If you run out of credits, you can purchase additional credits through the app.
             </div>
         </div>
 
@@ -657,8 +658,8 @@
                 You can create posters for:
                 <ul>
                     <li>Job openings (shop staff, helpers, etc.)</li>
-                    <li>Local deals and offers (sales, special offers, etc.)</li>
-                    <li>Business promotions (new store openings, fresh stock, etc.)</li>
+                    <li>Local deals &amp; offers (sale, special offer, etc.)</li>
+                    <li>Business promotions (new store opening, fresh stock, etc.)</li>
                     <li>Services (tutors, classes, repairs, etc.)</li>
                 </ul>
             </div>
@@ -666,21 +667,21 @@
 
         <div class="faq-item">
             <div class="faq-question">
-                <span>6. How long will my poster stay live on the platform?</span>
+                <span>6. How long will my poster stay live?</span>
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                While creating a poster, choose a poster plan that includes the duration and charges.
+                While creating a poster, you need to choose the poster plan which includes duration and charges.
             </div>
         </div>
 
         <div class="faq-item">
             <div class="faq-question">
-                <span>7. Can I edit or delete my poster after it is published?</span>
+                <span>7. Can I edit or delete my poster?</span>
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                No, a poster cannot be edited once it has been published. It will be deleted automatically after it expires. To delete it before expiry, email <a href="mailto:contact@postergali.com">contact@postergali.com</a>.
+                No, you cannot edit the poster once it is published. Poster will be deleted once it is expired. If you would like to delete the poster before expiry, then please drop an email to <a href="mailto:contact@postergali.com">contact@postergali.com</a>.
             </div>
         </div>
 
@@ -701,7 +702,7 @@
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                Contact the employer directly using the phone number or WhatsApp details provided in the poster.
+                You can directly contact the employer through the details provided in the poster (call/WhatsApp).
             </div>
         </div>
 
@@ -711,60 +712,96 @@
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                We encourage all users to verify job-posting details before applying. Never share sensitive personal or financial information unless you’re confident the opportunity is genuine.
+                We encourage users to verify details before applying and avoid sharing sensitive information.
             </div>
         </div>
 
-        <h3 class="faq-category">Trust &amp; Safety</h3>
+        <h3 class="faq-category">User Safety &amp; Community Guidelines</h3>
         <div class="faq-item">
             <div class="faq-question">
-                <span>11. Can I report a suspicious ad?</span>
+                <span>11. Can I report an inappropriate or suspicious poster?</span>
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                Yes. Report an ad through the Contact Us page or email <a href="mailto:contact@postergali.com">contact@postergali.com</a>. Before publication, our team reviews every poster to ensure it complies with our guidelines. Posters found to be inappropriate, misleading or fraudulent are rejected.
+                Absolutely! PosterGali allows you to report any poster that you find inappropriate, misleading, suspicious or potentially fraudulent. You can report a poster directly through the app, and our team will review the report and take appropriate action.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>12. Can I block a user on PosterGali?</span>
+                <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+            </div>
+            <div class="faq-answer">
+                Yes! If you come across a user whose content or interactions you find inappropriate or unwanted, you can block that user directly through the app. This helps you control your experience and maintain a safe and comfortable environment on PosterGali.
             </div>
         </div>
 
         <h3 class="faq-category">Business &amp; Promotions</h3>
         <div class="faq-item">
             <div class="faq-question">
-                <span>12. How can PosterGali help my business?</span>
+                <span>13. How can PosterGali help my business?</span>
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                PosterGali helps you attract nearby customers, promote your offers and events, advertise your products or services, and hire local talent—all from one platform.
+                You can attract nearby customers, promote offers and hire local staff—all in one place.
             </div>
         </div>
 
         <div class="faq-item">
             <div class="faq-question">
-                <span>13. Will my poster reach people nearby?</span>
+                <span>14. Will my poster reach people nearby?</span>
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                Yes. PosterGali is built for hyperlocal discovery, helping your poster reach people in and around your area. It can also be seen by users planning to visit your locality, increasing your visibility beyond your immediate neighborhood.
+                Yes, PosterGali focuses on hyperlocal visibility so your poster is seen by people around your area or even by people beyond who are planning to visit your area for shopping.
             </div>
+        </div>
+
+        <h3 class="faq-category">Poster Credits, Payments &amp; Refunds</h3>
+        <div class="faq-item">
+            <div class="faq-question"><span>15. Do I need to pay to create my first poster?</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+            <div class="faq-answer">No! Every new user gets complimentary poster credits to experience PosterGali. You can use these free credits to create and publish posters without spending any money. It's our way of helping you explore the platform and get started.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>16. What happens when my free poster credits are exhausted?</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+            <div class="faq-answer">Once you have used all your complimentary poster credits, you can purchase additional credits directly through the app using the in-app purchase option.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>17. How can I purchase additional poster credits?</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+            <div class="faq-answer">Simply click on your available poster credits displayed on the home screen. You will be taken to the Credits section, where you can choose from multiple credit plans based on your requirements and purchase additional credits through the app.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>18. Are there different poster credit plans available?</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+            <div class="faq-answer">Yes! PosterGali offers multiple credit plans to choose from. You can select the plan that best suits your posting requirements and budget. The available plans and their prices are displayed within the app.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>19. Can I use my poster credits for multiple posters?</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+            <div class="faq-answer">Yes! Your available credits can be used towards creating and publishing posters. The applicable credit requirement will be displayed during the poster creation and publishing process.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>20. What happens to my poster credits if my poster gets rejected?</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+            <div class="faq-answer">Don't worry! If your poster is rejected during our review process, the poster credits used for publishing it will be automatically credited back to your account. You can use these credits to make the necessary changes and publish another poster.</div>
         </div>
 
         <h3 class="faq-category">Account &amp; Support</h3>
         <div class="faq-item">
             <div class="faq-question">
-                <span>14. Do I need to create an account to create a poster?</span>
+                <span>21. Do I need to create an account to create a poster?</span>
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                No, you don’t need an account to create a poster. We only verify your phone number during the poster-creation process.
+                No, you don’t need to create an account for creating a poster. We only verify your phone number in the process.
             </div>
         </div>
 
         <div class="faq-item">
             <div class="faq-question">
-                <span>15. How do I contact support?</span>
+                <span>22. How do I contact support?</span>
                 <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
             </div>
             <div class="faq-answer">
-                Reach our support team through the Contact Us page on our website or email <a href="mailto:contact@postergali.com">contact@postergali.com</a>.
+                You can reach us via contact us page or email at <a href="mailto:contact@postergali.com">contact@postergali.com</a>.
             </div>
         </div>
     </div>
@@ -842,6 +879,7 @@
         <div class="drawer-links">
             <a href="#hero">Home</a>
             <a href="#why-postergali">Features</a>
+            <a href="{{ route('poster-feed') }}">Poster Feed</a>
             <a href="#faq">FAQ</a>
             <a href="#company">Company</a>
             <a href="#contact">Contact</a>

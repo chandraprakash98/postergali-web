@@ -3,12 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\ContactUsController;
+use App\Http\Controllers\PosterFeedController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::post('/contact-us', [ContactUsController::class, 'store'])->name('contact-us.store');
+
+Route::get('/poster-feed', [PosterFeedController::class, 'index'])->name('poster-feed');
 
 Route::get('/privacy-policy', function () {
     return view('privacy-policy');
