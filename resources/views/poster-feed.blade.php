@@ -83,10 +83,9 @@
 
     <dialog class="poster-detail-dialog" id="posterDialog" aria-labelledby="dialogBusiness">
         <button class="poster-dialog-close" id="closePosterDialog" type="button" aria-label="Close poster details">&times;</button>
-        <span class="poster-type" id="dialogType"></span>
-        <h2 id="dialogBusiness"></h2>
-        <p class="poster-dialog-title" id="dialogTitle"></p>
-        <p class="poster-dialog-meta" id="dialogMeta"></p>
+        <div class="poster-dialog-preview" id="dialogPosterPreview"></div>
+        <h2 class="sr-only" id="dialogBusiness"></h2>
+        <p class="poster-dialog-location" id="dialogLocation"></p>
         <div class="poster-dialog-actions">
             <a class="poster-map-action" id="dialogMap" href="#" target="_blank" rel="noopener noreferrer">Open in Maps</a>
             <a class="poster-call-action" id="dialogCall" href="#">Call poster</a>
@@ -140,7 +139,6 @@
             card.type = 'button';
             card.className = `feed-poster-card poster-${poster.type} poster-style-${index % 6}`;
             card.setAttribute('aria-label', `View ${isJob ? 'job' : 'offer'} from ${poster.business_name}`);
-            card.addEventListener('click', () => showPosterDetails(poster));
 
             const art = document.createElement('span');
             art.className = 'poster-art';
@@ -165,21 +163,18 @@
                 addText(art, 'span', 'poster-highlight', poster.category.replaceAll('_', ' '));
             }
 
-            const footer = document.createElement('span');
-            footer.className = 'poster-art-bottom';
-            addText(footer, 'span', isJob ? 'job-label' : 'offer-label', isJob ? 'JOB' : 'OFFER');
-            addText(footer, 'span', 'poster-distance', poster.city);
-            art.appendChild(footer);
             card.appendChild(art);
+            card.addEventListener('click', () => showPosterDetails(poster, art, index));
             return card;
         }
 
-        function showPosterDetails(poster) {
-            const isJob = poster.type === 'job';
-            document.getElementById('dialogType').textContent = isJob ? 'JOB POSTER' : 'OFFER POSTER';
+        function showPosterDetails(poster, art, index) {
             document.getElementById('dialogBusiness').textContent = poster.business_name;
-            document.getElementById('dialogTitle').textContent = poster.title;
-            document.getElementById('dialogMeta').textContent = `${isJob ? 'Job' : 'Offer'} · ${poster.city}`;
+            const preview = document.getElementById('dialogPosterPreview');
+            preview.className = `poster-dialog-preview poster-${poster.type} poster-style-${index % 6}`;
+            preview.replaceChildren(art.cloneNode(true));
+            document.getElementById('dialogLocation').textContent =
+                `Location: ${poster.city || 'Not provided'}`;
             document.getElementById('dialogMap').href =
                 `https://www.google.com/maps/search/?api=1&query=${poster.latitude},${poster.longitude}`;
 

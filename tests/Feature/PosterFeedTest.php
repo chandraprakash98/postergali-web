@@ -170,6 +170,8 @@ class PosterFeedTest extends TestCase
         $response->assertSee('Load more posters');
         $response->assertDontSee('Use my location');
         $response->assertDontSee('navigator.geolocation', false);
+        $response->assertSee('dialogPosterPreview');
+        $response->assertSee('dialogLocation');
         $response->assertSee('Open in Maps');
         $response->assertSee('Call poster');
         $response->assertSee('Poster Feed');

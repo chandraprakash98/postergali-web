@@ -354,27 +354,6 @@
     color: #fff8df;
 }
 
-.poster-art-bottom {
-    display: flex;
-    align-items: end;
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 25px;
-    color: rgba(255,255,255,.95);
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.poster-art-bottom span:last-child {
-    text-align: right;
-}
-
-.poster-distance {
-    max-width: 70%;
-}
-
 .feed-message {
     margin: 8px 0 20px;
     color: #777267;
@@ -444,26 +423,22 @@
     cursor: pointer;
 }
 
-.poster-detail-dialog .poster-type {
-    color: #fff;
+.poster-dialog-preview {
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 12px;
 }
 
-.poster-detail-dialog h2 {
-    margin: 16px 28px 8px 0;
-    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
-    font-size: 25px;
+.poster-dialog-preview .poster-art {
+    height: 360px;
 }
 
-.poster-dialog-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.poster-dialog-meta {
-    margin: 10px 0 22px;
+.poster-dialog-location {
+    margin: 14px 0 18px;
     color: #777267;
     font-size: 13px;
+    font-weight: 700;
+    text-align: center;
 }
 
 .poster-dialog-actions {
