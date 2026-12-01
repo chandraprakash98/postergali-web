@@ -11,7 +11,7 @@ class PosterFeedTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_feed_combines_active_jobs_and_offers_and_filters_by_type(): void
+    public function test_nearby_feed_returns_jobs_and_offers_with_call_and_map_details(): void
     {
         Job::create([
             'device_id' => 'feed-job-device',
@@ -48,29 +48,91 @@ class PosterFeedTest extends TestCase
             'plan_id' => 'plan-1',
         ]);
 
-        $feedResponse = $this->get(route('poster-feed'));
-        $feedResponse->assertOk();
-        $feedResponse->assertSee('Cafe Assistant');
-        $feedResponse->assertSee('Sale on appliances');
+        $response = $this->getJson('/poster-feed/nearby?latitude=18.5204&longitude=73.8567&radius=10');
 
-        $jobsResponse = $this->get(route('poster-feed', ['type' => 'job']));
-        $jobsResponse->assertOk();
-        $jobsResponse->assertSee('Cafe Assistant');
-        $jobsResponse->assertDontSee('Sale on appliances');
-
-        $searchResponse = $this->get(route('poster-feed', ['q' => 'Raj']));
-        $searchResponse->assertOk();
-        $searchResponse->assertSee('Sale on appliances');
-        $searchResponse->assertDontSee('Cafe Assistant');
+        $response->assertOk();
+        $response->assertJsonCount(2, 'data');
+        $response->assertJsonFragment([
+            'type' => 'job',
+            'business_name' => 'Corner Cafe',
+            'phone' => '777777777',
+        ]);
+        $response->assertJsonFragment([
+            'type' => 'offer',
+            'business_name' => 'Raj Electronics',
+            'phone' => '888888888',
+        ]);
     }
 
-    public function test_empty_feed_displays_clearly_labeled_sample_posters(): void
+    public function test_nearby_feed_filters_by_poster_type_and_location_radius(): void
+    {
+        Job::create([
+            'device_id' => 'nearby-job-device',
+            'device_os' => 'android',
+            'master_category' => 'Services',
+            'business_name' => 'Nearby Cafe',
+            'job_role' => 'Cafe Assistant',
+            'phone_number' => '777777777',
+            'latitude' => 18.5204,
+            'longitude' => 73.8567,
+            'city' => 'Pune',
+            'approved_at' => now(),
+            'expires_at' => now()->addDays(5),
+            'status' => 'approved',
+            'plan_id' => 'plan-1',
+        ]);
+
+        Job::create([
+            'device_id' => 'outside-radius-job-device',
+            'device_os' => 'android',
+            'master_category' => 'Services',
+            'business_name' => 'Outside Radius Cafe',
+            'job_role' => 'Barista',
+            'phone_number' => '666666666',
+            'latitude' => 18.5604,
+            'longitude' => 73.8967,
+            'city' => 'Pune',
+            'approved_at' => now(),
+            'expires_at' => now()->addDays(5),
+            'status' => 'approved',
+            'plan_id' => 'plan-1',
+        ]);
+
+        Offer::create([
+            'device_id' => 'nearby-offer-device',
+            'device_os' => 'android',
+            'master_category' => 'Shopping',
+            'business_name' => 'Nearby Store',
+            'offer_details' => 'Local sale',
+            'media' => ['images' => [], 'video' => null],
+            'mobile_number' => '888888888',
+            'latitude' => 18.5204,
+            'longitude' => 73.8567,
+            'city' => 'Pune',
+            'approved_at' => now(),
+            'expires_at' => now()->addDays(5),
+            'status' => 'approved',
+            'plan_id' => 'plan-1',
+        ]);
+
+        $response = $this->getJson('/poster-feed/nearby?latitude=18.5204&longitude=73.8567&radius=5&type=job');
+
+        $response->assertOk();
+        $response->assertJsonCount(1, 'data');
+        $response->assertJsonPath('data.0.type', 'job');
+        $response->assertJsonPath('data.0.business_name', 'Nearby Cafe');
+        $response->assertJsonMissing(['business_name' => 'Outside Radius Cafe']);
+    }
+
+    public function test_feed_page_shows_location_controls_and_poster_action_dialog(): void
     {
         $response = $this->get(route('poster-feed'));
 
         $response->assertOk();
-        $response->assertSee('Fresh posters are on the way');
-        $response->assertSee('Sample offer poster');
-        $response->assertSee('Sample job poster');
+        $response->assertSee('Use my location');
+        $response->assertSee('navigator.geolocation', false);
+        $response->assertSee('Open in Maps');
+        $response->assertSee('Call poster');
+        $response->assertDontSee("What's happening around you?");
     }
 }
