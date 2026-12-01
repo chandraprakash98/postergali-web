@@ -536,9 +536,8 @@
                                     🌐 postergali.com
                                 </a>
 
-                                <!-- Replace with your real support email -->
-                                <a href="mailto:support@postergali.com">
-                                    ✉ support@postergali.com
+                                <a href="mailto:contact@postergali.com">
+                                    ✉ contact@postergali.com
                                 </a>
 
                             </div>

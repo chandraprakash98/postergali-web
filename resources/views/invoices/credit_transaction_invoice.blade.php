@@ -333,7 +333,7 @@
                     @endif
                     <div class="info-row">
                         <span class="info-label">Place of Supply:</span>
-                        <span class="info-value">Uttar Pradesh (09)</span>
+                        <span class="info-value">Maharashtra (27)</span>
                     </div>
                 </div>
             </td>
