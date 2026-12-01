@@ -150,9 +150,8 @@
                 art.appendChild(image);
             }
 
-            addText(art, 'span', 'poster-type', isJob ? 'NOW HIRING' : 'LOCAL OFFER');
             addText(art, 'span', 'poster-business', poster.business_name);
-            addText(art, 'span', 'poster-title', poster.title);
+            addText(art, 'span', 'poster-type', isJob ? 'NOW HIRING' : 'LOCAL OFFER');
             if (isJob && poster.highlight) {
                 const salary = Number(poster.highlight);
                 const salaryText = Number.isFinite(salary)
@@ -162,6 +161,7 @@
             } else if (poster.category) {
                 addText(art, 'span', 'poster-highlight', poster.category.replaceAll('_', ' '));
             }
+            addText(art, 'span', 'poster-title', poster.title);
 
             card.appendChild(art);
             card.addEventListener('click', () => showPosterDetails(poster, art, index));
