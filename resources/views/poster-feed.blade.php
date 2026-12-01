@@ -150,8 +150,8 @@
                 art.appendChild(image);
             }
 
-            addText(art, 'span', 'poster-business', poster.business_name);
             addText(art, 'span', 'poster-type', isJob ? 'NOW HIRING' : 'LOCAL OFFER');
+            addText(art, 'span', 'poster-business', poster.business_name);
             if (isJob && poster.highlight) {
                 const salary = Number(poster.highlight);
                 const salaryText = Number.isFinite(salary)
