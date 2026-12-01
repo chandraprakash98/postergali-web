@@ -147,7 +147,8 @@
 .poster-art {
     position: relative;
     display: flex;
-    min-height: 360px;
+    box-sizing: border-box;
+    height: 360px;
     overflow: hidden;
     flex-direction: column;
     align-items: center;
@@ -206,6 +207,63 @@
         linear-gradient(145deg, #f8df72, #dc9a35);
 }
 
+.poster-style-1 .poster-type {
+    background: rgba(84, 30, 18, .78);
+}
+
+.poster-style-1 .poster-business,
+.poster-style-1 .poster-title {
+    color: #482014;
+    text-shadow: 0 2px 2px rgba(255,255,255,.25);
+}
+
+.poster-style-2 .poster-type {
+    background: rgba(48, 34, 105, .78);
+}
+
+.poster-style-2 .poster-title {
+    color: #fff0a8;
+}
+
+.poster-style-3 .poster-type {
+    background: rgba(104, 24, 57, .78);
+}
+
+.poster-style-3 .poster-business,
+.poster-style-3 .poster-title {
+    color: #651d3d;
+    text-shadow: 0 2px 2px rgba(255,255,255,.3);
+}
+
+.poster-style-4 .poster-type {
+    background: rgba(15, 75, 70, .8);
+}
+
+.poster-style-4 .poster-title {
+    color: #fff0a8;
+}
+
+.poster-style-5 .poster-type {
+    background: rgba(68, 43, 9, .8);
+}
+
+.poster-job.poster-style-0 .poster-type {
+    background: rgba(113, 64, 5, .82);
+}
+
+.poster-job.poster-style-0 .poster-business,
+.poster-job.poster-style-0 .poster-title,
+.poster-job.poster-style-0 .poster-highlight {
+    color: #55360b;
+    text-shadow: 0 2px 2px rgba(255,255,255,.28);
+}
+
+.poster-style-5 .poster-business,
+.poster-style-5 .poster-title {
+    color: #49320b;
+    text-shadow: 0 2px 2px rgba(255,255,255,.28);
+}
+
 .poster-art::before {
     position: absolute;
     z-index: -1;
@@ -242,36 +300,43 @@
     border-radius: 999px;
     color: #fff;
     background: rgba(31, 69, 92, .35);
-    font-size: 9px;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: .13em;
+    letter-spacing: .1em;
 }
 
 .poster-business {
-    display: block;
     margin: 20px 0 14px;
     color: #fff;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     font-size: clamp(18px, 2vw, 25px);
     font-weight: 800;
     line-height: 1.08;
     text-shadow: 0 2px 3px rgba(0,0,0,.2);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
 }
 
 .poster-title {
-    display: block;
     margin: 15px 0 10px;
     color: #fff;
-    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
     font-size: clamp(25px, 3.2vw, 39px);
-    font-weight: 900;
-    line-height: .98;
+    font-weight: 700;
+    line-height: 1.08;
     text-shadow: 0 4px 0 rgba(32, 57, 78, .45);
     text-transform: uppercase;
     overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
 }
 
 .poster-highlight {
-    display: block;
     max-width: 270px;
     margin: 13px 0 auto;
     color: #ffeb45;
@@ -279,6 +344,10 @@
     font-weight: 800;
     line-height: 1.2;
     text-shadow: 0 2px 2px rgba(0,0,0,.12);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
 }
 
 .poster-job .poster-highlight {
@@ -304,17 +373,6 @@
 
 .poster-distance {
     max-width: 70%;
-}
-
-.feed-poster-meta {
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    color: #777267;
-    font-size: 10px;
-    font-weight: 600;
 }
 
 .feed-message {
@@ -515,24 +573,24 @@
     }
 
     .poster-art {
-        min-height: 300px;
+        height: 300px;
         padding: 18px 10px 14px;
     }
 
     .poster-business {
         margin: 14px 0 8px;
-        font-size: clamp(14px, 4vw, 17px);
+        font-size: clamp(16px, 4.2vw, 20px);
     }
 
     .poster-title {
         margin: 12px 0 8px;
-        font-size: clamp(17px, 5vw, 24px);
+        font-size: clamp(20px, 5.8vw, 27px);
     }
 
     .poster-highlight {
         max-width: 100%;
         margin-top: 10px;
-        font-size: clamp(12px, 4vw, 16px);
+        font-size: clamp(14px, 4.4vw, 19px);
     }
 
     .poster-dialog-actions {

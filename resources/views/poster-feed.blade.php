@@ -6,6 +6,9 @@
     <title>Poster Feed | PosterGali</title>
     <meta name="description" content="Explore local jobs, offers and business promotions on the PosterGali poster feed.">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}?v={{ time() }}">
     <link rel="stylesheet" href="{{ asset('css/desktop.css') }}?v={{ time() }}" media="(min-width: 901px)">
     <link rel="stylesheet" href="{{ asset('css/poster-feed.css') }}?v={{ time() }}">
@@ -168,12 +171,6 @@
             addText(footer, 'span', 'poster-distance', poster.city);
             art.appendChild(footer);
             card.appendChild(art);
-
-            const meta = document.createElement('span');
-            meta.className = 'feed-poster-meta';
-            addText(meta, 'span', 'poster-category', poster.category?.replaceAll('_', ' ') || (isJob ? 'Job opportunity' : 'Special offer'));
-            addText(meta, 'span', 'poster-meta-location', poster.city);
-            card.appendChild(meta);
             return card;
         }
 
