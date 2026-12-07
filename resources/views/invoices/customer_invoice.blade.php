@@ -280,10 +280,10 @@
                         <span class="info-label">Customer Since:</span>
                         <span class="info-value">{{ $customer->created_at ? $customer->created_at->format('d M Y') : 'N/A' }}</span>
                     </div>
-                    @if (!empty($gst_details['gstbusinessname']))
+                    @if (!empty($business_name))
                     <div class="info-row">
-                        <span class="info-label">GST Business Name:</span>
-                        <span class="info-value">{{ $gst_details['gstbusinessname'] }}</span>
+                        <span class="info-label">Business Name:</span>
+                        <span class="info-value">{{ $business_name }}</span>
                     </div>
                     @endif
                     @if (!empty($gst_details['gstnum']))

@@ -139,6 +139,32 @@ class CustomerPosterAdsFilterTest extends TestCase
             ->assertJsonPath('offers.0.temp_id', 'offer-1');
     }
 
+    public function test_latest_poster_business_name_can_be_fetched_by_mobile_or_customer_id(): void
+    {
+        $latestOffer = Offer::where('temp_id', 'offer-2')->firstOrFail();
+        $latestOffer->created_at = now()->addMinute();
+        $latestOffer->save();
+
+        $mobileResponse = $this->getJson('/api/v1/customers/latest-poster-business-name?mobile=91' . self::MOBILE);
+        $mobileResponse->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('business_name', 'Stationery World');
+
+        $customer = Customer::where('mobile', self::MOBILE)->firstOrFail();
+        $customerResponse = $this->getJson(
+            '/api/v1/customers/latest-poster-business-name?customer_id=' . $customer->customer_id
+        );
+        $customerResponse->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('business_name', 'Stationery World');
+
+        $missingResponse = $this->getJson(
+            '/api/v1/customers/latest-poster-business-name?mobile=8887776665'
+        );
+        $missingResponse->assertNotFound()
+            ->assertJsonPath('success', false);
+    }
+
     public function test_my_posters_filter_by_expiry_window(): void
     {
         $response = $this->getJson('/api/v1/customers/poster-ads?mobile=' . self::MOBILE . '&is_expiry=within_a_day');

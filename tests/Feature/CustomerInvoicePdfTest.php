@@ -6,7 +6,12 @@ use App\Models\Customer;
 use App\Models\CustomerCredit;
 use App\Models\Job;
 use App\Models\Payment;
+use App\Models\PaymentTransaction;
+use App\Services\InvoiceService;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Barryvdh\DomPDF\PDF as DomPDFInstance;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Mockery;
 use Tests\TestCase;
 
 class CustomerInvoicePdfTest extends TestCase
@@ -141,5 +146,78 @@ class CustomerInvoicePdfTest extends TestCase
         $aliasResponse = $this->get('/api/v1/payments/invoice?mobile=9876543210');
         $aliasResponse->assertStatus(200);
         $aliasResponse->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_invoice_uses_gst_business_name_before_latest_poster_business_name(): void
+    {
+        $customer = Customer::create([
+            'customer_id' => 'PSTGL_INV_BUSINESS',
+            'mobile' => '9876543210',
+        ]);
+
+        $job = Job::create([
+            'temp_id' => 'temp-inv-business',
+            'device_id' => 'device-inv-business',
+            'device_os' => 'android',
+            'master_category' => 'Services',
+            'business_name' => 'Latest Poster Business',
+            'job_role' => 'Designer',
+            'job_type' => 'full_time',
+            'salary' => 1200,
+            'phone_number' => $customer->mobile,
+            'latitude' => 28.5355,
+            'longitude' => 77.3910,
+            'city' => 'Noida',
+            'plan_id' => 'plan-1',
+            'status' => 'active',
+        ]);
+
+        Payment::create([
+            'customer_id' => $customer->customer_id,
+            'transaction_id' => 'TXN_INV_BUSINESS',
+            'job_or_offer_id' => $job->id,
+            'item_type' => 'job',
+            'credit_mode' => 'semi',
+            'payment_type' => 'SEMI',
+            'total_amount' => 1200.00,
+            'razorpay_amount' => 700.00,
+            'credit_amount' => 500.00,
+            'razorpay_order_id' => 'order_inv_business',
+            'razorpay_payment_id' => 'pay_inv_business',
+            'payment_status' => 'COMPLETED',
+        ]);
+
+        $pdf = Mockery::mock(DomPDFInstance::class);
+        $pdf->shouldReceive('setPaper')->twice()->with('a4', 'portrait');
+        $loadViewCall = 0;
+        Pdf::shouldReceive('loadView')
+            ->twice()
+            ->with('invoices.customer_invoice', Mockery::on(
+                function (array $data) use (&$loadViewCall): bool {
+                    $isPosterFallback = $loadViewCall++ === 0;
+
+                    if ($isPosterFallback) {
+                        return $data['business_name'] === 'Latest Poster Business';
+                    }
+
+                    return $data['business_name'] === 'GST Provided Business'
+                        && $data['gst_details']['gstnum'] === '27ABCDE1234F1Z5';
+                }
+            ))
+            ->andReturn($pdf);
+
+        app(InvoiceService::class)->generateCustomerInvoicePdf(customerId: $customer->customer_id);
+
+        PaymentTransaction::create([
+            'customer_id' => $customer->customer_id,
+            'payment_provider' => PaymentTransaction::PROVIDER_RAZORPAY,
+            'amount' => 100,
+            'credits_to_add' => 100,
+            'gstnum' => '27ABCDE1234F1Z5',
+            'gstbusinessname' => 'GST Provided Business',
+            'paid_at' => now(),
+        ]);
+
+        app(InvoiceService::class)->generateCustomerInvoicePdf(customerId: $customer->customer_id);
     }
 }

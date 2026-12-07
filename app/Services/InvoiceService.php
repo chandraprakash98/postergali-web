@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\Customer;
 use App\Models\CustomerCredit;
 use App\Models\CreditLedger;
+use App\Models\Job;
+use App\Models\Offer;
 use App\Models\PaymentTransaction;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Barryvdh\DomPDF\PDF as DomPDFInstance;
@@ -28,21 +30,7 @@ class InvoiceService
         }
 
         if (!empty($mobile)) {
-            $digits = preg_replace('/[^0-9]/', '', $mobile);
-            $candidates = [$digits];
-
-            if (strlen($digits) === 12 && str_starts_with($digits, '91')) {
-                $candidates[] = substr($digits, 2);
-            }
-            if (strlen($digits) === 11 && str_starts_with($digits, '0')) {
-                $candidates[] = substr($digits, 1);
-            }
-            if (strlen($digits) === 10) {
-                $candidates[] = '91' . $digits;
-                $candidates[] = '0' . $digits;
-            }
-
-            $customer = Customer::whereIn('mobile', array_values(array_unique($candidates)))->first();
+            $customer = Customer::whereIn('mobile', $this->mobileCandidates($mobile))->first();
             if ($customer) {
                 return $customer;
             }
@@ -57,6 +45,76 @@ class InvoiceService
         }
 
         throw new NotFoundHttpException('Customer not found for the provided mobile number or PosterGali ID.');
+    }
+
+    /**
+     * Find the business name on the most recently created job or offer for a customer.
+     *
+     * @throws NotFoundHttpException
+     */
+    public function latestPosterBusinessName(?string $mobile = null, ?string $customerId = null): ?string
+    {
+        if (!empty($customerId)) {
+            $customer = Customer::where('customer_id', trim($customerId))->first();
+            if (!$customer) {
+                throw new NotFoundHttpException('Customer not found for the provided PosterGali ID.');
+            }
+
+            $mobile = $customer->mobile;
+        }
+
+        if (empty($mobile)) {
+            throw new NotFoundHttpException('Mobile number or PosterGali ID is required.');
+        }
+
+        $mobileCandidates = $this->mobileCandidates($mobile);
+        $job = Job::query()
+            ->whereIn('phone_number', $mobileCandidates)
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->first(['business_name', 'created_at']);
+        $offer = Offer::query()
+            ->whereIn('mobile_number', $mobileCandidates)
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->first(['business_name', 'created_at']);
+
+        if (!$job) {
+            return $offer?->business_name;
+        }
+
+        if (
+            !$offer
+            || ($job->created_at && (!$offer->created_at || $job->created_at->greaterThanOrEqualTo($offer->created_at)))
+        ) {
+            return $job->business_name;
+        }
+
+        return $offer->business_name;
+    }
+
+    /**
+     * Return common stored formats for an Indian mobile number.
+     *
+     * @return list<string>
+     */
+    private function mobileCandidates(string $mobile): array
+    {
+        $digits = preg_replace('/[^0-9]/', '', $mobile);
+        $candidates = [$digits];
+
+        if (strlen($digits) === 12 && str_starts_with($digits, '91')) {
+            $candidates[] = substr($digits, 2);
+        }
+        if (strlen($digits) === 11 && str_starts_with($digits, '0')) {
+            $candidates[] = substr($digits, 1);
+        }
+        if (strlen($digits) === 10) {
+            $candidates[] = '91' . $digits;
+            $candidates[] = '0' . $digits;
+        }
+
+        return array_values(array_unique($candidates));
     }
 
     /**
@@ -281,11 +339,17 @@ class InvoiceService
             ->orderByDesc('id')
             ->first();
 
+        $gstBusinessName = trim((string) ($gstTransaction?->gstbusinessname ?? ''));
+        $businessName = $gstBusinessName !== ''
+            ? $gstBusinessName
+            : $this->latestPosterBusinessName(mobile: $customer->mobile);
+
         $invoiceData = [
             'invoice_number' => 'INV-' . $customer->customer_id . '-' . date('YmdHis'),
             'generated_at' => now()->format('d M Y, h:i A'),
             'issue_date' => now()->format('d M Y'),
             'customer' => $customer,
+            'business_name' => $businessName,
             'gst_details' => [
                 'gstnum' => $gstTransaction?->gstnum,
                 'gstbusinessname' => $gstTransaction?->gstbusinessname,

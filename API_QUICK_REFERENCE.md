@@ -47,6 +47,18 @@ The `mobile_number` parameter can also be sent as `mobile` or `phone_number`.
 The response includes `is_daily_limit_over`, `can_post`, today's poster count,
 the configured daily limit, and the remaining number of posters allowed.
 
+### Get the Latest Poster Business Name
+Fetch the business name from the most recently created job or offer for a mobile
+number or PosterGali customer ID:
+
+```bash
+curl "http://localhost:8000/api/v1/customers/latest-poster-business-name?mobile=9876543210"
+curl "http://localhost:8000/api/v1/customers/latest-poster-business-name?customer_id=PSTGL_9876543210"
+```
+
+Successful requests return `business_name`. The endpoint returns `404` if the
+customer ID is unknown or no posters exist for the provided identifier.
+
 ### Generate a Credit Purchase Invoice
 Request an invoice PDF for a specific verified credit purchase using the ledger UUID
 and its customer's ID:

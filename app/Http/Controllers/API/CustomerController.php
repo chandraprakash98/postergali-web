@@ -13,8 +13,10 @@ use App\Models\Offer;
 use App\Models\Payment;
 use App\Services\CreditLedgerService;
 use App\Services\FilterService;
+use App\Services\InvoiceService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class CustomerController extends Controller
 {
@@ -199,6 +201,38 @@ class CustomerController extends Controller
 
         return response()->json([
             'status' => Customer::where('mobile', $normalizedMobile)->exists(),
+        ]);
+    }
+
+    public function latestPosterBusinessName(Request $request, InvoiceService $invoiceService)
+    {
+        $validated = $request->validate([
+            'mobile' => ['required_without:customer_id', 'nullable', 'string', 'max:20', 'regex:/^\+?[0-9\-\s]{7,15}$/'],
+            'customer_id' => ['required_without:mobile', 'nullable', 'string', 'max:50'],
+        ]);
+
+        try {
+            $businessName = $invoiceService->latestPosterBusinessName(
+                mobile: $validated['mobile'] ?? null,
+                customerId: $validated['customer_id'] ?? null,
+            );
+        } catch (NotFoundHttpException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 404);
+        }
+
+        if ($businessName === null) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No posters found for the provided mobile number or customer ID.',
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'business_name' => $businessName,
         ]);
     }
 
