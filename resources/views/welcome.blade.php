@@ -1,4 +1,5 @@
 @php($playStoreUrl = 'https://play.google.com/store/apps/details?id=com.postergali.postergali')
+@php($appStoreUrl = 'https://apps.apple.com/in/app/postergali/id6807864917')
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -264,7 +265,7 @@
             <!-- Right Card: Apple App Store -->
             <div class="qr-store-card qr-card-apple">
                 <div class="qr-code-box">
-                    <img class="qr-code-svg" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;margin=0&amp;data={{ rawurlencode($playStoreUrl) }}" alt="Scan to open PosterGali on Google Play">
+                    <img class="qr-code-svg" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;margin=0&amp;data={{ rawurlencode($appStoreUrl) }}" alt="Scan to open PosterGali on the Apple App Store">
                     <svg class="qr-code-placeholder" style="display: none;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <!-- Corner bracket alignment markers -->
                         <path d="M14 44V18C14 15.7909 15.7909 14 18 14H44" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
@@ -318,7 +319,7 @@
                 </div>
 
                 <!-- Apple App Store Button -->
-                <a href="https://apple.com/app-store/" target="_blank" rel="noopener noreferrer" class="app-store-btn" aria-label="Download PosterGali on Apple App Store">
+                <a href="{{ $appStoreUrl }}" target="_blank" rel="noopener noreferrer" class="app-store-btn" aria-label="Download PosterGali on Apple App Store">
                     <div class="apple-circle-badge">
                         <svg width="18" height="20" viewBox="0 0 24 24" fill="#ffffff">
                             <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM15.22 4.93C15.9 4.1 16.36 2.95 16.23 1.8C15.24 1.84 14.04 2.46 13.33 3.29C12.7 4.02 12.15 5.2 12.3 6.33C13.41 6.42 14.54 5.76 15.22 4.93Z"/>
@@ -845,7 +846,7 @@
             </div>
         </a>
 
-        <a href="#download" class="app-store-btn" aria-label="Download on App Store">
+        <a href="{{ $appStoreUrl }}" target="_blank" rel="noopener noreferrer" class="app-store-btn" aria-label="Download on App Store">
             <svg width="18" height="20" viewBox="0 0 24 24" fill="#111">
                 <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM15.22 4.93C15.9 4.1 16.36 2.95 16.23 1.8C15.24 1.84 14.04 2.46 13.33 3.29C12.7 4.02 12.15 5.2 12.3 6.33C13.41 6.42 14.54 5.76 15.22 4.93Z"/>
             </svg>
