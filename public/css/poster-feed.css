@@ -161,20 +161,36 @@
     background-size: 100% 100%;
 }
 
-.poster-template-1 .poster-art {
+.poster-offer.poster-template-1 .poster-art {
     background-image: url('/images/tmp1.png');
 }
 
-.poster-template-2 .poster-art {
+.poster-offer.poster-template-2 .poster-art {
     background-image: url('/images/tmp2.png');
 }
 
-.poster-template-3 .poster-art {
+.poster-offer.poster-template-3 .poster-art {
     background-image: url('/images/tmp3.png');
 }
 
-.poster-template-4 .poster-art {
+.poster-offer.poster-template-4 .poster-art {
     background-image: url('/images/tmp4.png');
+}
+
+.poster-job.poster-template-1 .poster-art {
+    background-image: url('/images/jtmp1.png');
+}
+
+.poster-job.poster-template-2 .poster-art {
+    background-image: url('/images/jtmp2.png');
+}
+
+.poster-job.poster-template-3 .poster-art {
+    background-image: url('/images/jtmp3.png');
+}
+
+.poster-job.poster-template-4 .poster-art {
+    background-image: url('/images/jtmp4.png');
 }
 
 .poster-photo {

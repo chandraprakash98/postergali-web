@@ -134,7 +134,7 @@
         }
 
         function getPosterTemplateId(poster) {
-            const match = String(poster.tempId ?? poster.temp_id ?? '').match(/^(?:tmp|template)?[_-]?([1-4])$/i);
+            const match = String(poster.tempId ?? poster.temp_id ?? '').match(/^T00([1-4])$/i);
             return match ? match[1] : '1';
         }
 
