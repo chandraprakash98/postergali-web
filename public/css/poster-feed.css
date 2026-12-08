@@ -219,6 +219,16 @@
     letter-spacing: .1em;
 }
 
+.poster-offer .poster-art {
+    padding: 34px 18px 28px;
+}
+
+.poster-offer .poster-type {
+    min-height: 28px;
+    padding: 4px 11px;
+    font-size: 11px;
+}
+
 .poster-business {
     margin: 0;
     color: #fff;
@@ -231,6 +241,10 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
+}
+
+.poster-offer .poster-business {
+    font-size: clamp(23px, 2.4vw, 30px);
 }
 
 .poster-title {
@@ -249,6 +263,11 @@
     overflow: hidden;
 }
 
+.poster-offer .poster-title {
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1;
+}
+
 .poster-highlight {
     max-width: 270px;
     margin: 0 auto;
@@ -262,6 +281,11 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
+}
+
+.poster-offer .poster-highlight {
+    font-size: clamp(14px, 1.6vw, 18px);
+    text-transform: capitalize;
 }
 
 .poster-job .poster-highlight {
@@ -486,12 +510,20 @@
         padding: 18px 10px 14px;
     }
 
+    .poster-offer .poster-art {
+        padding: 22px 10px 20px;
+    }
+
     .poster-business {
         font-size: clamp(18px, 4.8vw, 23px);
     }
 
     .poster-title {
         font-size: clamp(19px, 5.4vw, 25px);
+    }
+
+    .poster-offer .poster-title {
+        font-size: clamp(24px, 6vw, 29px);
     }
 
     .poster-type {
