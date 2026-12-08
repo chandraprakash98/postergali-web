@@ -414,6 +414,10 @@
         gap: 20px;
     }
 
+    .poster-art {
+        aspect-ratio: 7 / 10;
+    }
+
     .poster-business {
         font-size: clamp(18px, 2vw, 24px);
     }
