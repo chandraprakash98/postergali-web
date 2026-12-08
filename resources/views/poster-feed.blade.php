@@ -133,11 +133,16 @@
             return element;
         }
 
-        function createPosterCard(poster, index) {
+        function getPosterTemplateId(poster) {
+            const match = String(poster.tempId ?? poster.temp_id ?? '').match(/^(?:tmp|template)?[_-]?([1-4])$/i);
+            return match ? match[1] : '1';
+        }
+
+        function createPosterCard(poster) {
             const isJob = poster.type === 'job';
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = `feed-poster-card poster-${poster.type} poster-style-${index % 6}`;
+            card.className = `feed-poster-card poster-${poster.type} poster-template-${getPosterTemplateId(poster)}`;
             card.setAttribute('aria-label', `View ${isJob ? 'job' : 'offer'} from ${poster.business_name}`);
 
             const art = document.createElement('span');
@@ -164,14 +169,14 @@
             addText(art, 'span', 'poster-title', poster.title);
 
             card.appendChild(art);
-            card.addEventListener('click', () => showPosterDetails(poster, art, index));
+            card.addEventListener('click', () => showPosterDetails(poster, art));
             return card;
         }
 
-        function showPosterDetails(poster, art, index) {
+        function showPosterDetails(poster, art) {
             document.getElementById('dialogBusiness').textContent = poster.business_name;
             const preview = document.getElementById('dialogPosterPreview');
-            preview.className = `poster-dialog-preview poster-${poster.type} poster-style-${index % 6}`;
+            preview.className = `poster-dialog-preview poster-${poster.type} poster-template-${getPosterTemplateId(poster)}`;
             const posterSize = art.getBoundingClientRect();
             preview.style.width = `${posterSize.width}px`;
             preview.style.height = `${posterSize.height}px`;
@@ -189,7 +194,7 @@
         }
 
         function renderPosters() {
-            posterGrid.replaceChildren(...posters.map((poster, index) => createPosterCard(poster, index)));
+            posterGrid.replaceChildren(...posters.map((poster) => createPosterCard(poster)));
             loadMoreButton.hidden = !hasMore;
             feedMessage.textContent = posters.length
                 ? `Showing ${posters.length} poster${posters.length === 1 ? '' : 's'}.`

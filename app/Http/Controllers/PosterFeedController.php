@@ -26,12 +26,12 @@ class PosterFeedController extends Controller
         $type = $filters['type'] ?? 'all';
         $jobs = Job::query()
             ->active()
-            ->selectRaw("'job' as type, id, business_name, job_role as title, job_type as category, salary as highlight, city, latitude, longitude, phone_number as phone, created_at, null as media")
+            ->selectRaw("'job' as type, id, temp_id as tempId, business_name, job_role as title, job_type as category, salary as highlight, city, latitude, longitude, phone_number as phone, created_at, null as media")
             ->toBase();
 
         $offers = Offer::query()
             ->active()
-            ->selectRaw("'offer' as type, id, business_name, offer_details as title, offer_type as category, null as highlight, city, latitude, longitude, mobile_number as phone, created_at, media")
+            ->selectRaw("'offer' as type, id, temp_id as tempId, business_name, offer_details as title, offer_type as category, null as highlight, city, latitude, longitude, mobile_number as phone, created_at, media")
             ->toBase();
 
         $query = DB::query()->fromSub($jobs->unionAll($offers), 'posters');

@@ -147,7 +147,8 @@
     position: relative;
     display: flex;
     box-sizing: border-box;
-    height: 360px;
+    height: auto;
+    aspect-ratio: 580 / 1014;
     overflow: hidden;
     flex-direction: column;
     align-items: center;
@@ -155,129 +156,25 @@
     padding: 25px 22px 18px;
     isolation: isolate;
     text-align: center;
-    background-color: #78c8df;
-    background-image:
-        repeating-conic-gradient(from -8deg at 50% 43%, rgba(65, 103, 199, .3) 0deg 3deg, transparent 3deg 14deg),
-        linear-gradient(145deg, #91d7e8, #54b1cf);
+    background-color: #a20d59;
+    background-position: center;
+    background-size: 100% 100%;
 }
 
-.poster-job .poster-art {
-    background-color: #f1bd45;
-    background-image:
-        repeating-conic-gradient(from -8deg at 50% 43%, rgba(183, 77, 33, .18) 0deg 3deg, transparent 3deg 14deg),
-        linear-gradient(145deg, #ffe08c, #f1a84c);
+.poster-template-1 .poster-art {
+    background-image: url('/images/tmp1.png');
 }
 
-.poster-style-1 .poster-art {
-    background-color: #ef9c58;
-    background-image:
-        repeating-linear-gradient(135deg, rgba(125, 48, 32, .2) 0 9px, transparent 9px 22px),
-        linear-gradient(145deg, #ffc06d, #e46b42);
+.poster-template-2 .poster-art {
+    background-image: url('/images/tmp2.png');
 }
 
-.poster-style-2 .poster-art {
-    background-color: #876dd1;
-    background-image:
-        radial-gradient(rgba(255,255,255,.28) 1.2px, transparent 1.2px),
-        linear-gradient(145deg, #b29ae9, #6853b8);
-    background-size: 12px 12px, auto;
+.poster-template-3 .poster-art {
+    background-image: url('/images/tmp3.png');
 }
 
-.poster-style-3 .poster-art {
-    background-color: #e783a5;
-    background-image:
-        repeating-linear-gradient(45deg, rgba(127, 37, 83, .16) 0 2px, transparent 2px 13px),
-        linear-gradient(145deg, #f8b8c5, #d95f8a);
-}
-
-.poster-style-4 .poster-art {
-    background-color: #45a99a;
-    background-image:
-        linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px),
-        linear-gradient(145deg, #73d5be, #268b8b);
-    background-size: 18px 18px, 18px 18px, auto;
-}
-
-.poster-style-5 .poster-art {
-    background-color: #d7ad32;
-    background-image:
-        repeating-conic-gradient(from 25deg at 50% 45%, rgba(138, 82, 20, .2) 0deg 4deg, transparent 4deg 18deg),
-        linear-gradient(145deg, #f8df72, #dc9a35);
-}
-
-.poster-style-1 .poster-type {
-    background: rgba(84, 30, 18, .78);
-}
-
-.poster-style-1 .poster-business,
-.poster-style-1 .poster-title {
-    color: #482014;
-    text-shadow: 0 2px 2px rgba(255,255,255,.25);
-}
-
-.poster-style-2 .poster-type {
-    background: rgba(48, 34, 105, .78);
-}
-
-.poster-style-2 .poster-title {
-    color: #fff0a8;
-}
-
-.poster-style-3 .poster-type {
-    background: rgba(104, 24, 57, .78);
-}
-
-.poster-style-3 .poster-business,
-.poster-style-3 .poster-title {
-    color: #651d3d;
-    text-shadow: 0 2px 2px rgba(255,255,255,.3);
-}
-
-.poster-style-4 .poster-type {
-    background: rgba(15, 75, 70, .8);
-}
-
-.poster-style-4 .poster-title {
-    color: #fff0a8;
-}
-
-.poster-style-5 .poster-type {
-    background: rgba(68, 43, 9, .8);
-}
-
-.poster-job.poster-style-0 .poster-type {
-    background: rgba(113, 64, 5, .82);
-}
-
-.poster-job.poster-style-0 .poster-business,
-.poster-job.poster-style-0 .poster-title,
-.poster-job.poster-style-0 .poster-highlight {
-    color: #55360b;
-    text-shadow: 0 2px 2px rgba(255,255,255,.28);
-}
-
-.poster-style-5 .poster-business,
-.poster-style-5 .poster-title {
-    color: #49320b;
-    text-shadow: 0 2px 2px rgba(255,255,255,.28);
-}
-
-.poster-art::before {
-    position: absolute;
-    z-index: -1;
-    inset: 12%;
-    border: 1px solid rgba(255,255,255,.28);
-    border-radius: 50%;
-    content: "";
-}
-
-.poster-art::after {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,.16), transparent 50%, rgba(10,45,68,.1));
-    content: "";
+.poster-template-4 .poster-art {
+    background-image: url('/images/tmp4.png');
 }
 
 .poster-photo {
@@ -544,7 +441,7 @@
     }
 
     .poster-art {
-        height: 300px;
+        height: auto;
         padding: 18px 10px 14px;
     }
 

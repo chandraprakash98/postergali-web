@@ -14,6 +14,7 @@ class PosterFeedTest extends TestCase
     public function test_feed_returns_jobs_and_offers_with_call_and_map_details(): void
     {
         Job::create([
+            'temp_id' => '2',
             'device_id' => 'feed-job-device',
             'device_os' => 'android',
             'master_category' => 'Services',
@@ -31,6 +32,7 @@ class PosterFeedTest extends TestCase
         ]);
 
         Offer::create([
+            'temp_id' => '3',
             'device_id' => 'feed-offer-device',
             'device_os' => 'android',
             'master_category' => 'Shopping',
@@ -55,11 +57,13 @@ class PosterFeedTest extends TestCase
         $response->assertJsonPath('pagination.total', 2);
         $response->assertJsonFragment([
             'type' => 'job',
+            'tempId' => '2',
             'business_name' => 'Corner Cafe',
             'phone' => '777777777',
         ]);
         $response->assertJsonFragment([
             'type' => 'offer',
+            'tempId' => '3',
             'business_name' => 'Raj Electronics',
             'phone' => '888888888',
         ]);
