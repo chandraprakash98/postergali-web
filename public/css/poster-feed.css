@@ -410,6 +410,8 @@
 
 @media (min-width: 1200px) {
     .poster-grid {
+        max-width: 1080px;
+        margin: 0 auto;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 20px;
     }
