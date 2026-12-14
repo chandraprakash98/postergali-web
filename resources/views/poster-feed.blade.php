@@ -23,7 +23,6 @@
         <div class="nav-links">
             <a href="{{ url('/') }}#hero">Home</a>
             <a href="{{ url('/') }}#why-postergali">Features</a>
-            <a href="{{ route('poster-feed') }}" aria-current="page">Poster Wall</a>
             <a href="{{ url('/') }}#faq">FAQ</a>
             <a href="{{ url('/') }}#company">Company</a>
             <a href="{{ url('/') }}#contact">Contact</a>
@@ -46,7 +45,6 @@
             <div class="drawer-links">
                 <a href="{{ url('/') }}#hero">Home</a>
                 <a href="{{ url('/') }}#why-postergali">Features</a>
-                <a href="{{ route('poster-feed') }}">Poster Wall</a>
                 <a href="{{ url('/') }}#faq">FAQ</a>
                 <a href="{{ url('/') }}#company">Company</a>
                 <a href="{{ url('/') }}#contact">Contact</a>
