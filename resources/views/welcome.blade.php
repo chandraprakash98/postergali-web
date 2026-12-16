@@ -160,22 +160,46 @@
 <div class="feature-strip" aria-label="PosterGali features">
     <div class="feature-strip-track">
         <div class="feature-strip-group">
-            <div class="feature-strip-item">STARTS FROM RS. 19 ONLY</div>
+            <div class="feature-strip-item">Promote Your Business at Just ₹20/Day!</div>
             <span class="dot"></span>
-            <div class="feature-strip-item">LOCAL REACH</div>
+            <div class="feature-strip-item">No Commission. No Algorithm. Equal Opportunity.</div>
             <span class="dot"></span>
-            <div class="feature-strip-item">INSTANT LIVE</div>
+            <div class="feature-strip-item">Every Business Deserves Visibility.</div>
             <span class="dot"></span>
-            <div class="feature-strip-item">SMART TARGETING</div>
+            <div class="feature-strip-item">Discover Deals Around Your Gali!</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Great Offers. Just Around the Corner.</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Home Business? Get Discovered Locally!</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Local Jobs. Local Opportunities.</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Your Gali. Your Marketplace.</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Shop Local. Save More.</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Apni Gali Mein Sab Milta Hai!</div>
         </div>
         <div class="feature-strip-group" aria-hidden="true">
-            <div class="feature-strip-item">STARTS FROM RS. 19 ONLY</div>
+            <div class="feature-strip-item">Promote Your Business at Just ₹20/Day!</div>
             <span class="dot"></span>
-            <div class="feature-strip-item">LOCAL REACH</div>
+            <div class="feature-strip-item">No Commission. No Algorithm. Equal Opportunity.</div>
             <span class="dot"></span>
-            <div class="feature-strip-item">INSTANT LIVE</div>
+            <div class="feature-strip-item">Every Business Deserves Visibility.</div>
             <span class="dot"></span>
-            <div class="feature-strip-item">SMART TARGETING</div>
+            <div class="feature-strip-item">Discover Deals Around Your Gali!</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Great Offers. Just Around the Corner.</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Home Business? Get Discovered Locally!</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Local Jobs. Local Opportunities.</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Your Gali. Your Marketplace.</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Shop Local. Save More.</div>
+            <span class="dot"></span>
+            <div class="feature-strip-item">Apni Gali Mein Sab Milta Hai!</div>
         </div>
     </div>
 </div>

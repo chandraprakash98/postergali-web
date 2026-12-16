@@ -1626,13 +1626,25 @@
 
 <!-- FEATURE STRIP -->
 <div class="feature-strip">
-    <div>STARTS FROM RS. 19 ONLY</div>
+    <div>Promote Your Business at Just ₹20/Day!</div>
     <span class="dot"></span>
-    <div>LOCAL REACH</div>
+    <div>No Commission. No Algorithm. Equal Opportunity.</div>
     <span class="dot"></span>
-    <div>INSTANT LIVE</div>
+    <div>Every Business Deserves Visibility.</div>
     <span class="dot"></span>
-    <div>SMART TARGETING</div>
+    <div>Discover Deals Around Your Gali!</div>
+    <span class="dot"></span>
+    <div>Great Offers. Just Around the Corner.</div>
+    <span class="dot"></span>
+    <div>Home Business? Get Discovered Locally!</div>
+    <span class="dot"></span>
+    <div>Local Jobs. Local Opportunities.</div>
+    <span class="dot"></span>
+    <div>Your Gali. Your Marketplace.</div>
+    <span class="dot"></span>
+    <div>Shop Local. Save More.</div>
+    <span class="dot"></span>
+    <div>Apni Gali Mein Sab Milta Hai!</div>
 </div>
 
 <!-- APP DOWNLOAD / CREASED PAPER SECTION -->
