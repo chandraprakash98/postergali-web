@@ -529,7 +529,7 @@
                     <img class="contact-icon-image" src="{{ asset('images/call.png') }}" alt="">
                 </div>
                 <div>
-                    <div>+91 74709 98914</div>
+                    <div>+91 77588 85725</div>
                     <div>+91 83529 62885</div>
                 </div>
             </div>
