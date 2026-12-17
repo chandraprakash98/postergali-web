@@ -45,7 +45,7 @@ class RazorpayPaymentService
                 'credit_pack_id' => (string) $pack->id,
                 'pack_code' => (string) ($pack->pack_code ?? $pack->plan_code ?? ''),
                 'credits' => (string) $pack->credits,
-                'base_amount' => number_format((float) $pack->price, 2, '.', ''),
+                'base_amount' => number_format($taxableAmount, 2, '.', ''),
                 'tax_percent' => '18',
                 'tax_amount' => number_format($taxAmount, 2, '.', ''),
                 'gross_amount' => number_format($grossAmount, 2, '.', ''),
@@ -103,9 +103,9 @@ class RazorpayPaymentService
         return $order;
     }
 
-    public function calculateGrossAmount(float $baseAmount): float
+    public function calculateGrossAmount(float $inclusiveAmount): float
     {
-        return round($baseAmount * 1.18, 2);
+        return round($inclusiveAmount, 2);
     }
 
     /**

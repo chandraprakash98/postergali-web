@@ -19,9 +19,9 @@ class AppleIapPaymentService
         $this->environment = (string) config('services.apple.environment', 'Sandbox');
     }
 
-    public function calculateGrossAmount(float $baseAmount): float
+    public function calculateGrossAmount(float $inclusiveAmount): float
     {
-        return round($baseAmount * 1.18, 2);
+        return round($inclusiveAmount, 2);
     }
 
     /**

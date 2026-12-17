@@ -88,6 +88,8 @@ CREATE TABLE `plans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ```
 
+For credit top-ups, `price` is the customer-facing total and already includes 18% GST. The taxable value and GST are split out on the invoice; they are not added on top of the package price.
+
 ---
 
 ### B. `payment_transactions` Table (Audit & Reconciliation)

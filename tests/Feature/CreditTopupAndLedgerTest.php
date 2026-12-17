@@ -223,7 +223,7 @@ class CreditTopupAndLedgerTest extends TestCase
             ])->assertStatus(403);
     }
 
-    public function test_razorpay_order_includes_18_percent_tax(): void
+    public function test_razorpay_order_includes_18_percent_tax_in_package_price(): void
     {
         config([
             'services.razorpay.key_id' => 'rzp_test_key',
@@ -233,7 +233,7 @@ class CreditTopupAndLedgerTest extends TestCase
         Http::fake([
             '*/orders' => Http::response([
                 'id' => 'order_tax_test',
-                'amount' => 23482,
+                'amount' => 19900,
                 'currency' => 'INR',
                 'status' => 'created',
             ], 200),
@@ -246,18 +246,20 @@ class CreditTopupAndLedgerTest extends TestCase
         ], $this->customerHeaders());
 
         $response->assertStatus(200)
-            ->assertJsonPath('order.amount', 234.82);
+            ->assertJsonPath('order.amount', 199);
 
         Http::assertSent(function ($request): bool {
             return str_ends_with($request->url(), '/orders')
-                && $request['amount'] === 23482
+                && $request['amount'] === 19900
                 && $request['notes']['tax_percent'] === '18'
-                && $request['notes']['tax_amount'] === '35.82';
+                && $request['notes']['base_amount'] === '168.64'
+                && $request['notes']['tax_amount'] === '30.36'
+                && $request['notes']['gross_amount'] === '199.00';
         });
 
         $this->assertDatabaseHas('payment_transactions', [
             'provider_order_id' => 'order_tax_test',
-            'amount' => 234.82,
+            'amount' => 199.00,
         ]);
     }
 
@@ -394,7 +396,7 @@ class CreditTopupAndLedgerTest extends TestCase
             'customer_id' => $this->customer->customer_id,
             'payment_provider' => PaymentTransaction::PROVIDER_APPLE_IAP,
             'provider_transaction_id' => $appleTxnId,
-            'amount' => 234.82,
+            'amount' => 199.00,
             'status' => PaymentTransaction::STATUS_SUCCESS,
         ]);
 
@@ -576,7 +578,7 @@ class CreditTopupAndLedgerTest extends TestCase
             'customer_id' => $this->customer->customer_id,
             'payment_provider' => PaymentTransaction::PROVIDER_APPLE_IAP,
             'provider_transaction_id' => $appleTxnId,
-            'amount' => 234.82,
+            'amount' => 199.00,
             'status' => PaymentTransaction::STATUS_SUCCESS,
         ]);
     }
