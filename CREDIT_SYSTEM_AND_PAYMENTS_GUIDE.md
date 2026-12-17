@@ -220,7 +220,7 @@ php artisan db:seed --class=CreditPackagePlanSeeder --force
 
 To protect customer balances from unauthorized access, customers receive a secure Bearer token upon OTP verification:
 
-1. **Client requests OTP:** `POST /api/v1/auth/otp/send` with `{ "mobile": "9876543210" }`
+1. **Client requests OTP:** `POST /api/v1/auth/otp/send` with `{ "mobile": "9876543210", "appHashKey": "FA+9qCX9VSu" }`. The optional `appHashKey` is appended to the end of the SMS for Android SMS Retriever; existing clients may omit it.
 2. **Client verifies OTP:** `POST /api/v1/auth/otp/verify` with `{ "mobile": "9876543210", "otp": "2626" }`
 3. **Response Envelope:**
    ```json

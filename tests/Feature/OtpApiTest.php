@@ -42,6 +42,24 @@ class OtpApiTest extends TestCase
         });
     }
 
+    public function test_it_appends_the_app_hash_key_to_the_sms_message(): void
+    {
+        Http::fake([
+            '*' => Http::response(['isSuccess' => true], 200),
+        ]);
+
+        $this->postJson('/api/v1/auth/otp/send', [
+            'mobile' => '7982553609',
+            'appHashKey' => 'FA+9qCX9VSu',
+        ])->assertOk();
+
+        Http::assertSent(function ($request): bool {
+            $message = $request->data()['msg'];
+
+            return str_ends_with($message, "\nUNITYGRID PVT LTD\nFA+9qCX9VSu");
+        });
+    }
+
     public function test_it_does_not_store_an_otp_when_provider_rejects_it(): void
     {
         Http::fake(['*' => Http::response(['isSuccess' => false], 200)]);
