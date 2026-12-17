@@ -42,7 +42,7 @@ class OtpApiTest extends TestCase
         });
     }
 
-    public function test_it_appends_the_app_hash_key_to_the_sms_message(): void
+    public function test_it_does_not_add_the_app_hash_key_to_the_sms_message(): void
     {
         Http::fake([
             '*' => Http::response(['isSuccess' => true], 200),
@@ -56,7 +56,8 @@ class OtpApiTest extends TestCase
         Http::assertSent(function ($request): bool {
             $message = $request->data()['msg'];
 
-            return str_ends_with($message, "\nUNITYGRID PVT LTD\nFA+9qCX9VSu");
+            return str_ends_with($message, "\nUNITYGRID PVT LTD")
+                && !str_contains($message, 'FA+9qCX9VSu');
         });
     }
 

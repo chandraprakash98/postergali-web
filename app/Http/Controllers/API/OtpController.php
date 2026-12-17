@@ -17,12 +17,9 @@ class OtpController extends Controller
     public function send(Request $request)
     {
         $mobile = $this->mobile($request);
-        $validated = $request->validate([
-            'appHashKey' => ['sometimes', 'nullable', 'string', 'max:64'],
-        ]);
 
         try {
-            $this->otpService->send($mobile, $validated['appHashKey'] ?? null);
+            $this->otpService->send($mobile);
         } catch (OtpProviderException $exception) {
             Log::error('OTP provider rejected the request.', ['mobile' => $mobile, 'error' => $exception->getMessage()]);
 

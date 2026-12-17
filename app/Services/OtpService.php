@@ -13,7 +13,7 @@ use RuntimeException;
 
 class OtpService
 {
-    public function send(string $mobile, ?string $appHashKey = null): ?OtpVerification
+    public function send(string $mobile): ?OtpVerification
     {
         $testBypass = $this->testBypassCredentials();
         if ($testBypass !== null && hash_equals($testBypass['mobile'], $mobile)) {
@@ -24,9 +24,6 @@ class OtpService
         $expiresAt = now()->addMinutes((int) config('otp.expiry_minutes', 5));
 
         $message = "Postergali - Use OTP {$code} to complete your verification. Please do not share this OTP with anyone.\nUNITYGRID PVT LTD";
-        if ($appHashKey !== null) {
-            $message .= "\n{$appHashKey}";
-        }
 
         $requestData = [
             'uname' => config('services.bulk_sms.username'),
