@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Exceptions\OtpProviderException;
 use App\Services\OtpService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -22,6 +23,10 @@ class OtpController extends Controller
 
         try {
             $this->otpService->send($mobile, $validated['appHashKey'] ?? null);
+        } catch (OtpProviderException $exception) {
+            Log::error('OTP provider rejected the request.', ['mobile' => $mobile, 'error' => $exception->getMessage()]);
+
+            return response()->json(['success' => false, 'message' => $exception->getMessage()], 502);
         } catch (RuntimeException $exception) {
             Log::error('OTP provider request failed.', ['mobile' => $mobile, 'error' => $exception->getMessage()]);
 

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\OtpProviderException;
 use App\Models\OtpVerification;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Hash;
@@ -52,7 +53,12 @@ class OtpService
         ]);
 
         if ($response->failed() || $response->json('isSuccess') !== true) {
-            throw new RuntimeException('OTP provider rejected the message: ' . ($response->json('returnMessage') ?: 'unknown provider response'));
+            $providerMessage = $response->json('returnMessage');
+            $providerMessage = is_string($providerMessage) && trim($providerMessage) !== ''
+                ? $providerMessage
+                : 'OTP provider rejected the message.';
+
+            throw new OtpProviderException($providerMessage);
         }
 
         return OtpVerification::create([

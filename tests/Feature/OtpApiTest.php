@@ -62,11 +62,17 @@ class OtpApiTest extends TestCase
 
     public function test_it_does_not_store_an_otp_when_provider_rejects_it(): void
     {
-        Http::fake(['*' => Http::response(['isSuccess' => false], 200)]);
+        Http::fake(['*' => Http::response([
+            'isSuccess' => false,
+            'returnMessage' => 'Invalid sender ID',
+        ], 200)]);
 
         $response = $this->postJson('/api/v1/auth/otp/send', ['mobile' => '7982553609']);
 
-        $response->assertStatus(502)->assertJson(['success' => false]);
+        $response->assertStatus(502)->assertJson([
+            'success' => false,
+            'message' => 'Invalid sender ID',
+        ]);
         $this->assertDatabaseCount('otp_verifications', 0);
     }
 
