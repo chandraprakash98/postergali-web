@@ -70,11 +70,13 @@ class InvoiceService
         $mobileCandidates = $this->mobileCandidates($mobile);
         $job = Job::query()
             ->whereIn('phone_number', $mobileCandidates)
+            ->whereRaw("TRIM(business_name) <> ''")
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->first(['business_name', 'created_at']);
         $offer = Offer::query()
             ->whereIn('mobile_number', $mobileCandidates)
+            ->whereRaw("TRIM(business_name) <> ''")
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->first(['business_name', 'created_at']);
@@ -177,12 +179,17 @@ class InvoiceService
 
         $packTitle = $transaction->creditPack?->name ?? $transaction->creditPack?->plan_title ?? 'Credit Pack';
         $packCode = $transaction->creditPack?->pack_code ?? $transaction->creditPack?->plan_code ?? 'credits';
+        $businessName = trim((string) $this->latestPosterBusinessName(mobile: $customer->mobile));
+        if ($businessName === '') {
+            $businessName = trim((string) $transaction->gstbusinessname);
+        }
 
         $invoiceData = [
             'invoice_number' => $invoiceNumber,
             'issue_date' => $paidDate->format('d M Y'),
             'paid_at' => $paidDate->format('d M Y, h:i A'),
             'customer' => $customer,
+            'business_name' => $businessName !== '' ? $businessName : null,
             'credit_balance' => $creditBalance,
             'transaction' => $transaction,
             'pack_title' => $packTitle,

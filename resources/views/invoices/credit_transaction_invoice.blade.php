@@ -10,9 +10,9 @@
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 11px;
-            color: #1e293b;
+            color: #302b27;
             line-height: 1.45;
-            background-color: #ffffff;
+            background-color: #fffdf8;
             margin: 0;
             padding: 0;
         }
@@ -20,7 +20,7 @@
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
-            border-bottom: 2px solid #4f46e5;
+            border-bottom: 2px solid #C4351D;
             padding-bottom: 12px;
         }
         .header-table td {
@@ -29,7 +29,7 @@
         .brand-title {
             font-size: 22px;
             font-weight: 800;
-            color: #4f46e5;
+            color: #C4351D;
             letter-spacing: -0.5px;
             margin: 0 0 4px 0;
             text-transform: uppercase;
@@ -42,7 +42,7 @@
         }
         .brand-subtitle {
             font-size: 9.5px;
-            color: #64748b;
+            color: #79706b;
             text-transform: uppercase;
             letter-spacing: 0.8px;
             margin-bottom: 6px;
@@ -50,13 +50,13 @@
         }
         .company-info {
             font-size: 9.5px;
-            color: #475569;
+            color: #4f463f;
             line-height: 1.4;
         }
         .invoice-badge-title {
             font-size: 20px;
             font-weight: 800;
-            color: #0f172a;
+            color: #302b27;
             text-align: right;
             margin: 0 0 4px 0;
             letter-spacing: 0.5px;
@@ -64,11 +64,11 @@
         .invoice-meta {
             text-align: right;
             font-size: 9.5px;
-            color: #334155;
+            color: #4f463f;
             line-height: 1.45;
         }
         .invoice-meta strong {
-            color: #0f172a;
+            color: #302b27;
         }
         .details-container {
             width: 100%;
@@ -80,15 +80,15 @@
             width: 50%;
         }
         .details-box {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background-color: #fffdf8;
+            border: 1px solid #E2DEC3;
             border-radius: 6px;
             padding: 10px 14px;
             margin-right: 6px;
         }
         .details-box-right {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background-color: #fffdf8;
+            border: 1px solid #E2DEC3;
             border-radius: 6px;
             padding: 10px 14px;
             margin-left: 6px;
@@ -98,9 +98,9 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            color: #4f46e5;
+            color: #C4351D;
             margin-bottom: 6px;
-            border-bottom: 1px dashed #cbd5e1;
+            border-bottom: 1px dashed #E2DEC3;
             padding-bottom: 4px;
         }
         .info-row {
@@ -108,12 +108,12 @@
             font-size: 9.5px;
         }
         .info-label {
-            color: #64748b;
+            color: #79706b;
             display: inline-block;
             width: 100px;
         }
         .info-value {
-            color: #0f172a;
+            color: #302b27;
             font-weight: 600;
         }
         .badge {
@@ -136,9 +136,9 @@
             border: 1px solid #bae6fd;
         }
         .badge-apple {
-            background-color: #f1f5f9;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
+            background-color: #FAF8E9;
+            color: #302b27;
+            border: 1px solid #E2DEC3;
         }
         .items-table {
             width: 100%;
@@ -146,7 +146,7 @@
             margin-bottom: 18px;
         }
         .items-table th {
-            background-color: #4f46e5;
+            background-color: #C4351D;
             color: #ffffff;
             font-size: 9px;
             font-weight: 700;
@@ -154,7 +154,7 @@
             letter-spacing: 0.5px;
             padding: 8px 8px;
             text-align: left;
-            border: 1px solid #4338ca;
+            border: 1px solid #A32813;
         }
         .items-table th.text-right,
         .items-table td.text-right {
@@ -167,12 +167,12 @@
         .items-table td {
             padding: 8px 8px;
             font-size: 9.5px;
-            border: 1px solid #e2e8f0;
-            color: #334155;
+            border: 1px solid #E2DEC3;
+            color: #4f463f;
             vertical-align: middle;
         }
         .items-table tr:nth-child(even) {
-            background-color: #f8fafc;
+            background-color: #FAF8E9;
         }
         .summary-container {
             width: 100%;
@@ -190,19 +190,19 @@
         .summary-box td {
             padding: 5px 8px;
             font-size: 9.5px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #E2DEC3;
         }
         .summary-box .label {
-            color: #64748b;
+            color: #79706b;
             font-weight: 500;
         }
         .summary-box .value {
             text-align: right;
-            color: #0f172a;
+            color: #302b27;
             font-weight: 600;
         }
         .summary-box tr.grand-total td {
-            background-color: #4f46e5;
+            background-color: #C4351D;
             color: #ffffff;
             font-size: 11px;
             font-weight: 700;
@@ -215,17 +215,17 @@
         }
         .notes-box {
             padding: 8px 12px;
-            background-color: #f8fafc;
-            border-left: 3px solid #4f46e5;
+            background-color: #FFFCE5;
+            border-left: 3px solid #C4351D;
             border-radius: 4px;
             font-size: 9px;
-            color: #475569;
+            color: #4f463f;
             margin-bottom: 22px;
             line-height: 1.4;
         }
         .notes-title {
             font-weight: 700;
-            color: #1e293b;
+            color: #302b27;
             margin-bottom: 2px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
@@ -243,12 +243,12 @@
         .auth-sign-box {
             text-align: right;
             font-size: 9.5px;
-            color: #334155;
+            color: #4f463f;
         }
         .auth-stamp {
             display: inline-block;
-            border: 2px solid #4f46e5;
-            color: #4f46e5;
+            border: 2px solid #C4351D;
+            color: #C4351D;
             font-weight: 800;
             font-size: 10px;
             padding: 4px 10px;
@@ -259,11 +259,11 @@
         }
         .footer {
             margin-top: 20px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #E2DEC3;
             padding-top: 8px;
             text-align: center;
             font-size: 8.5px;
-            color: #94a3b8;
+            color: #79706b;
             line-height: 1.35;
         }
         .footer p {
@@ -319,10 +319,10 @@
                         <span class="info-label">Wallet Balance:</span>
                         <span class="info-value">{{ number_format($credit_balance, 2) }} Credits</span>
                     </div>
-                    @if (!empty($transaction->gstbusinessname))
+                    @if (!empty($business_name))
                     <div class="info-row">
-                        <span class="info-label">GST Business Name:</span>
-                        <span class="info-value">{{ $transaction->gstbusinessname }}</span>
+                        <span class="info-label">Business Name:</span>
+                        <span class="info-value">{{ $business_name }}</span>
                     </div>
                     @endif
                     @if (!empty($transaction->gstnum))
@@ -394,7 +394,7 @@
                 <td class="text-center">1</td>
                 <td>
                     <strong>PosterGali Consumable Credit Pack</strong><br/>
-                    <span style="font-size: 8.5px; color: #64748b;">
+                    <span style="font-size: 8.5px; color: #79706b;">
                         Package: {{ $pack_title }} &nbsp;|&nbsp; Code: {{ $pack_code }}
                         @if(!empty($transaction->provider_product_id))
                             &nbsp;|&nbsp; Product: {{ $transaction->provider_product_id }}
@@ -446,7 +446,7 @@
     <!-- Signatory Section -->
     <table class="signature-table">
         <tr>
-            <td style="width: 60%; font-size: 9px; color: #64748b;">
+            <td style="width: 60%; font-size: 9px; color: #79706b;">
                 <strong>Payment Mode:</strong> {{ strtoupper($transaction->payment_provider) }} Verified Payment<br/>
                 <strong>Currency:</strong> {{ $transaction->currency ?? 'INR' }} (Indian Rupee)<br/>
                 <em>This invoice was generated automatically upon payment settlement.</em>
@@ -455,7 +455,7 @@
                 <div class="auth-sign-box">
                     <div class="auth-stamp">VERIFIED BY POSTERGALI</div><br/>
                     <strong>Authorized Signatory</strong><br/>
-                    <span style="font-size: 8.5px; color: #64748b;">PosterGali Accounts & Finance</span>
+                    <span style="font-size: 8.5px; color: #79706b;">PosterGali Accounts & Finance</span>
                 </div>
             </td>
         </tr>

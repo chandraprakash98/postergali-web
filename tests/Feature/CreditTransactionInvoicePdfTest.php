@@ -6,8 +6,13 @@ use App\Models\CreditPack;
 use App\Models\CreditLedger;
 use App\Models\Customer;
 use App\Models\CustomerCredit;
+use App\Models\Job;
 use App\Models\PaymentTransaction;
+use App\Services\InvoiceService;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Barryvdh\DomPDF\PDF as DomPDFInstance;
 use Database\Seeders\CreditPackSeeder;
+use Dompdf\Dompdf;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -178,6 +183,76 @@ class CreditTransactionInvoicePdfTest extends TestCase
 
         $response->assertStatus(200);
         $this->assertStringContainsString('invoice_PSTGL88888_razorpay_', $response->headers->get('content-disposition'));
+    }
+
+    public function test_credit_invoice_uses_job_business_name_before_gst_name(): void
+    {
+        Job::create([
+            'device_id' => 'device-invoice-job',
+            'device_os' => 'android',
+            'master_category' => 'Services',
+            'business_name' => 'Job Business',
+            'job_role' => 'Designer',
+            'job_type' => 'full_time',
+            'salary' => 1200,
+            'phone_number' => $this->customer->mobile,
+            'latitude' => 18.5,
+            'longitude' => 73.8,
+            'city' => 'Pune',
+            'plan_id' => 'plan-1',
+            'status' => 'active',
+            'created_at' => now()->subMinute(),
+        ]);
+        $transaction = PaymentTransaction::create([
+            'transaction_uuid' => 'txn-business-name-001',
+            'customer_id' => $this->customer->customer_id,
+            'credit_pack_id' => $this->pack->id,
+            'payment_provider' => PaymentTransaction::PROVIDER_RAZORPAY,
+            'amount' => 199.00,
+            'currency' => 'INR',
+            'credits_to_add' => 220,
+            'gstbusinessname' => 'GST Business',
+            'status' => PaymentTransaction::STATUS_SUCCESS,
+        ]);
+        $pdf = new DomPDFInstance(new Dompdf(), app('config'), app('files'), app('view'));
+
+        Pdf::shouldReceive('loadView')
+            ->once()
+            ->withArgs(fn (string $view, array $data): bool => $view === 'invoices.credit_transaction_invoice'
+                && $data['business_name'] === 'Job Business')
+            ->andReturn($pdf);
+
+        app(InvoiceService::class)->generateCreditTransactionInvoicePdf(
+            customerId: $this->customer->customer_id,
+            transactionId: $transaction->transaction_uuid,
+        );
+    }
+
+    public function test_credit_invoice_falls_back_to_gst_business_name(): void
+    {
+        $transaction = PaymentTransaction::create([
+            'transaction_uuid' => 'txn-gst-business-name-001',
+            'customer_id' => $this->customer->customer_id,
+            'credit_pack_id' => $this->pack->id,
+            'payment_provider' => PaymentTransaction::PROVIDER_RAZORPAY,
+            'amount' => 199.00,
+            'currency' => 'INR',
+            'credits_to_add' => 220,
+            'gstbusinessname' => 'GST Business',
+            'status' => PaymentTransaction::STATUS_SUCCESS,
+        ]);
+        $pdf = new DomPDFInstance(new Dompdf(), app('config'), app('files'), app('view'));
+
+        Pdf::shouldReceive('loadView')
+            ->once()
+            ->withArgs(fn (string $view, array $data): bool => $view === 'invoices.credit_transaction_invoice'
+                && $data['business_name'] === 'GST Business')
+            ->andReturn($pdf);
+
+        app(InvoiceService::class)->generateCreditTransactionInvoicePdf(
+            customerId: $this->customer->customer_id,
+            transactionId: $transaction->transaction_uuid,
+        );
     }
 
     public function test_credit_invoice_can_be_generated_from_mobile_and_credit_ledger_id(): void
