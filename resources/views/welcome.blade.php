@@ -530,7 +530,6 @@
                 </div>
                 <div>
                     <div>+91 77588 85725</div>
-                    <div>+91 83529 62885</div>
                 </div>
             </div>
             <div class="contact-info-item">
@@ -888,7 +887,11 @@
             <a href="{{ url('/privacy-policy') }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
             <a href="{{ url('/terms-and-conditions') }}" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
         </div>
-        <div class="footer-credit"><a href="https://www.instagram.com/madeincode.in/" target="_blank" rel="noopener noreferrer">Crafted by <span class="footer-credit-heart" aria-hidden="true">&hearts;</span> MadeInCode</a></div>
+        <div class="footer-credit">
+            <a href="https://www.instagram.com/madeincode.in/" target="_blank" rel="noopener noreferrer" aria-label="Made in Code">
+                <img src="{{ asset('images/madeincode.in.png') }}" alt="Made in Code" class="footer-credit-image">
+            </a>
+        </div>
     </div>
 </footer>
 

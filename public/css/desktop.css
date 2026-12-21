@@ -1028,6 +1028,10 @@
         white-space: nowrap !important;
     }
 
+    .footer-bottom-bar .footer-credit-image {
+        width: clamp(170px, 12vw, 220px) !important;
+    }
+
     .footer-legal-links {
         justify-content: center !important;
         gap: clamp(18px, 2vw, 32px) !important;

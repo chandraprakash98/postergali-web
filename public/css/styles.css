@@ -2660,14 +2660,14 @@ body.contact-dialog-open {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 3px;
     text-decoration: none;
 }
 
-.footer-credit-heart {
-    color: #B42318;
-    font-size: 0.9em;
-    line-height: 1;
+.footer-credit-image {
+    display: block;
+    width: clamp(140px, 24vw, 220px);
+    max-width: 100%;
+    height: auto;
 }
 
 /* ================= MOBILE FIXED NAVBAR ================= */

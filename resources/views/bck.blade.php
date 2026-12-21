@@ -1892,7 +1892,6 @@
                 <div class="contact-icon-circle">📞</div>
                 <div>
                     <div>+91 77588 85725</div>
-                    <div>+91 83529 62885</div>
                 </div>
             </div>
             <div class="contact-info-item">
