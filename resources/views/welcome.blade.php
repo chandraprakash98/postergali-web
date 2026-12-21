@@ -889,7 +889,7 @@
         </div>
         <div class="footer-credit">
             <a href="https://www.instagram.com/madeincode.in/" target="_blank" rel="noopener noreferrer" aria-label="Made in Code">
-                <img src="{{ asset('images/madeincode.in.png') }}" alt="Made in Code" class="footer-credit-image">
+                <img src="{{ asset('images/footerlogo.png') }}" alt="Made in Code" class="footer-credit-image">
             </a>
         </div>
     </div>
