@@ -30,6 +30,13 @@
 <meta name="twitter:description" content="Find local jobs and post opportunities across your city and neighborhood.">
 <meta name="twitter:image" content="{{ asset('images/google-logo.png') }}">
 
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBW2W7VG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
