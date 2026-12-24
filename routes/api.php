@@ -23,6 +23,7 @@ Route::prefix('v1')->group(function () {
     Route::get('categories', [CategoryController::class, 'index']);
     Route::get('posters/check', [PosterController::class, 'check']);
     Route::get('posters/daily-limit', [PosterController::class, 'check']);
+    Route::get('coupons/validate', [CustomerController::class, 'validateCoupon']);
     Route::get('offers/search', [OfferController::class, 'search']);
     Route::apiResource('offers', OfferController::class);
     Route::get('jobs/search', [JobController::class, 'search']);

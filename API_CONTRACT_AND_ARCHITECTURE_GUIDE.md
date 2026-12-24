@@ -288,9 +288,18 @@ Retrieve promotional offers/discounts within a radius with multi-filtering.
 }
 ```
 
+#### 2. Validate Bonus Coupon
+- **Method**: `GET`
+- **Path**: `/api/v1/coupons/validate?coupanCode=INFLUENCER25`
+- **Description**: Returns the JSON boolean `true` when the coupon exists and is active; otherwise returns `false`.
+
+```json
+true
+```
+
 ---
 
-#### 2. Get Customer's Created Ads (My Posters)
+#### 3. Get Customer's Created Ads (My Posters)
 - **Method**: `GET`
 - **Path**: `/api/v1/customers/poster-ads` (aliases: `/api/v1/customers/my-posters`, `/api/v1/my-posters`)
 - **Query Parameters**:

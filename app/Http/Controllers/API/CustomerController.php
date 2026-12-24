@@ -25,6 +25,19 @@ class CustomerController extends Controller
         protected CreditLedgerService $creditLedgerService = new CreditLedgerService(),
     ) {}
 
+    public function validateCoupon(Request $request)
+    {
+        $validated = $request->validate([
+            'coupanCode' => ['required', 'string', 'max:255'],
+        ]);
+
+        $isActive = BonusCoupon::where('influencer_bonus_coupon_id', $validated['coupanCode'])
+            ->whereRaw('LOWER(bonus_coupon_status) = ?', ['active'])
+            ->exists();
+
+        return response()->json($isActive);
+    }
+
     public function check(Request $request)
     {
         $request->merge([
