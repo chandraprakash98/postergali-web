@@ -12,6 +12,7 @@ use App\Http\Controllers\API\PlanController;
 use App\Http\Controllers\API\PosterController;
 use App\Http\Controllers\API\ReferralController;
 use App\Http\Controllers\API\UgcReportController;
+use App\Http\Controllers\API\UnconfirmedCustomerController;
 use App\Http\Controllers\AdminAuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,7 @@ Route::prefix('v1')->group(function () {
     Route::get('jobs/search', [JobController::class, 'search']);
     Route::apiResource('jobs', JobController::class);
     Route::post('notifications', [AdminAuthController::class, 'storeNotification']);
+    Route::post('unconfirmed-customers', [UnconfirmedCustomerController::class, 'store']);
     Route::post('referrals', [ReferralController::class, 'store']);
     Route::get('referrals/check', [ReferralController::class, 'check']);
     Route::match(['get', 'post'], 'customers/check', [CustomerController::class, 'check']);
