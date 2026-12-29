@@ -448,7 +448,6 @@ class AdminAuthController extends Controller
                 'Mobile',
                 'Coupon Code',
                 'Influencer Name',
-                'Coupon Credit',
                 'Coupon Status',
                 'Onboarded At',
             ], ',', '"', '');
@@ -460,7 +459,6 @@ class AdminAuthController extends Controller
                         $this->spreadsheetSafeValue($customer->mobile),
                         $this->spreadsheetSafeValue($customer->coupon_code),
                         $this->spreadsheetSafeValue($customer->influencer_name),
-                        $this->spreadsheetSafeValue($customer->coupon_credit),
                         $this->spreadsheetSafeValue($customer->coupon_status),
                         $this->spreadsheetSafeValue($customer->onboarded_at),
                     ], ',', '"', '');
@@ -476,9 +474,6 @@ class AdminAuthController extends Controller
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'coupon_code' => ['nullable', 'string', 'max:255'],
-            'coupon_status' => ['nullable', Rule::in(['active', 'inactive', 'missing'])],
-            'from' => ['nullable', 'date'],
-            'to' => ['nullable', 'date', 'after_or_equal:from'],
         ]);
 
         $query = DB::table('customers as c')
@@ -488,9 +483,7 @@ class AdminAuthController extends Controller
                 'c.mobile',
                 'c.influencer_bonus_coupon_id as coupon_code',
                 'bc.influencer_name',
-                'bc.bonus_coupon_poster_credit as coupon_credit',
                 'bc.bonus_coupon_status as coupon_status',
-                'bc.id as bonus_coupon_row_id',
                 'c.created_at as onboarded_at',
             ])
             ->whereNotNull('c.influencer_bonus_coupon_id')
@@ -508,20 +501,6 @@ class AdminAuthController extends Controller
 
         if (!empty($filters['coupon_code'])) {
             $query->where('c.influencer_bonus_coupon_id', $filters['coupon_code']);
-        }
-
-        if (($filters['coupon_status'] ?? null) === 'missing') {
-            $query->whereNull('bc.id');
-        } elseif (!empty($filters['coupon_status'])) {
-            $query->whereRaw('LOWER(bc.bonus_coupon_status) = ?', [$filters['coupon_status']]);
-        }
-
-        if (!empty($filters['from'])) {
-            $query->whereDate('c.created_at', '>=', $filters['from']);
-        }
-
-        if (!empty($filters['to'])) {
-            $query->whereDate('c.created_at', '<=', $filters['to']);
         }
 
         return $query;

@@ -93,13 +93,13 @@
         .empty-state{ padding:40px 18px; text-align:center; color:#8b8179; display:none; }
 
         .credit-settings-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-bottom:24px; }
-        .analytics-filters{ display:grid; grid-template-columns:minmax(220px,2fr) repeat(4,minmax(140px,1fr)) auto; gap:12px; align-items:end; background:var(--panel); padding:18px; border-radius:14px; margin-bottom:18px; box-shadow:0 6px 18px rgba(43,30,24,0.04); }
+        .analytics-filters{ display:grid; grid-template-columns:minmax(220px,2fr) minmax(220px,1fr) auto; gap:12px; align-items:end; background:var(--panel); padding:18px; border-radius:14px; margin-bottom:18px; box-shadow:0 6px 18px rgba(43,30,24,0.04); }
         .analytics-filters label{ display:block; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#8b8179; margin-bottom:6px; }
         .analytics-filters input,.analytics-filters select{ width:100%; min-height:40px; padding:8px 10px; border:1px solid #ded5cc; border-radius:8px; background:#fff; color:#302b27; }
         .analytics-actions{ display:flex; gap:8px; align-items:center; }
         .analytics-table-wrap{ overflow-x:auto; }
         .analytics-count{ color:#79706b; font-size:13px; font-weight:700; padding:0 18px 8px; }
-        @media (max-width: 1100px){ .analytics-filters{ grid-template-columns:repeat(3,minmax(140px,1fr)); } }
+        @media (max-width: 1100px){ .analytics-filters{ grid-template-columns:repeat(2,minmax(140px,1fr)); } }
         @media (max-width: 650px){ .analytics-filters{ grid-template-columns:1fr; } .analytics-actions{ flex-wrap:wrap; } }
         .logo{ display:flex; align-items:center; margin-bottom:30px; }
         .logo img{ display:block; width:176px; max-width:100%; height:auto; }
@@ -151,10 +151,6 @@
                 <a href="{{ route('admin.influencers') }}" class="menu-item {{ ($active ?? null) === 'influencers' ? 'active' : '' }}">
                     <span class="menu-icon">🌟</span>
                     Influencers
-                </a>
-                <a href="{{ route('analytics') }}" class="menu-item {{ ($active ?? null) === 'analytics' ? 'active' : '' }}">
-                    <span class="menu-icon">📈</span>
-                    Analytics
                 </a>
                 <a href="{{ route('admin.ugcReports') }}" class="menu-item {{ ($active ?? null) === 'reports' ? 'active' : '' }}">
                     <span class="menu-icon">🚩</span>
@@ -275,23 +271,6 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div>
-                                <label for="analytics-status">Coupon status</label>
-                                <select id="analytics-status" name="coupon_status">
-                                    <option value="">All statuses</option>
-                                    <option value="active" @selected(request('coupon_status') === 'active')>Active</option>
-                                    <option value="inactive" @selected(request('coupon_status') === 'inactive')>Inactive</option>
-                                    <option value="missing" @selected(request('coupon_status') === 'missing')>Coupon record missing</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="analytics-from">Onboarded from</label>
-                                <input id="analytics-from" type="date" name="from" value="{{ request('from') }}">
-                            </div>
-                            <div>
-                                <label for="analytics-to">Onboarded to</label>
-                                <input id="analytics-to" type="date" name="to" value="{{ request('to') }}">
-                            </div>
                             <div class="analytics-actions">
                                 <button type="submit" class="view-btn" style="border:0; cursor:pointer;">Filter</button>
                                 <a href="{{ route('analytics') }}" class="view-btn" style="background:#8b8179;">Reset</a>
@@ -313,7 +292,6 @@
                                             <th>Mobile</th>
                                             <th>Coupon Code</th>
                                             <th>Influencer</th>
-                                            <th>Coupon Credit</th>
                                             <th>Coupon Status</th>
                                             <th>Onboarded At</th>
                                         </tr>
@@ -325,7 +303,6 @@
                                                 <td>{{ $customer->mobile }}</td>
                                                 <td>{{ $customer->coupon_code }}</td>
                                                 <td>{{ $customer->influencer_name ?: '—' }}</td>
-                                                <td>{{ $customer->coupon_credit !== null ? number_format((float) $customer->coupon_credit, 2) : '—' }}</td>
                                                 <td>
                                                     @if($customer->coupon_status)
                                                         <span class="status-badge {{ strtolower($customer->coupon_status) === 'active' ? 'status-active' : 'status-expired' }}">{{ ucfirst($customer->coupon_status) }}</span>

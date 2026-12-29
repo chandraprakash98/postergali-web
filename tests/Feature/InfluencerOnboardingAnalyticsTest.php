@@ -34,7 +34,7 @@ class InfluencerOnboardingAnalyticsTest extends TestCase
         ]);
 
         $this->actingAs($admin)
-            ->get('/analytics?coupon_status=inactive&q=9876500002')
+            ->get('/analytics?coupon_code=CREATOR20&q=9876500002')
             ->assertOk()
             ->assertSee('CUSTOMER_INACTIVE')
             ->assertSee('Creator Two')
@@ -73,6 +73,16 @@ class InfluencerOnboardingAnalyticsTest extends TestCase
     public function test_analytics_requires_admin_authentication(): void
     {
         $this->get('/analytics')->assertRedirect('/admin/login');
+    }
+
+    public function test_analytics_is_not_linked_from_the_admin_sidebar(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)
+            ->get('/admin/dashboard')
+            ->assertOk()
+            ->assertDontSee('href="'.route('analytics').'"', false);
     }
 
     private function createCoupon(string $code, string $name, string $status): BonusCoupon
