@@ -222,16 +222,32 @@ class JobController extends Controller
             'payment_type' => ['nullable', 'string', 'in:full_upi,semi,full_credit,FULL_UPI,SEMI,FULL_CREDIT'],
             'credit_mode' => ['nullable', 'string', 'in:full_upi,semi,full_credit,FULL_UPI,SEMI,FULL_CREDIT'],
             'customer_id' => ['nullable', 'string', 'exists:customers,customer_id'],
+            'images' => ['nullable', 'array', 'max:10'],
+            'images.*' => ['image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
+            'video' => ['nullable', 'file', 'mimes:mp4,mov,webm', 'max:51200'],
         ]);
 
         $this->posterLimitService->enforceDailyLimit((string) $data['phone_number'], type: 'job', field: 'phone_number');
 
-        return DB::transaction(function () use ($data) {
+        return DB::transaction(function () use ($request, $data) {
             if (!empty($data['amount']) && empty($data['salary'])) {
                 $data['salary'] = $data['amount'];
             }
 
+            $media = ['images' => [], 'video' => null];
+
+            if ($request->hasFile('images')) {
+                foreach ($request->file('images') as $image) {
+                    $media['images'][] = $image->store('jobs/images', 'public');
+                }
+            }
+
+            if ($request->hasFile('video')) {
+                $media['video'] = $request->file('video')->store('jobs/videos', 'public');
+            }
+
             $jobAttributes = array_intersect_key($data, array_flip((new Job())->getFillable()));
+            $jobAttributes['media'] = $media;
             $jobAttributes['status'] = 'pending';
 
             $job = Job::create($jobAttributes);
@@ -261,6 +277,7 @@ class JobController extends Controller
             'job_role',
             'job_type',
             'salary',
+            'media',
             'phone_number',
             'city',
             'latitude',

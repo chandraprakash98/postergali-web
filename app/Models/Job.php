@@ -11,7 +11,7 @@ class Job extends Model
         'temp_id','device_id','device_os',
         'master_category','subcategory',
         'business_name','job_role','job_type',
-        'salary','amount','phone_number',
+        'salary','amount','phone_number','media',
         'latitude','longitude','city',
         'approved_at','expires_at','expiry_notified_at',
         'day_before_expiry_notified_at','expired_notified_at',
@@ -21,6 +21,7 @@ class Job extends Model
     ];
 
     protected $casts = [
+        'media' => 'array',
         'approved_at' => 'datetime',
         'expires_at' => 'datetime',
         'expiry_notified_at' => 'datetime',
@@ -55,6 +56,7 @@ class Job extends Model
             'job_role',
             'job_type',
             'salary',
+            'media',
             'city',
             'latitude',
             'longitude',
@@ -93,6 +95,7 @@ class Job extends Model
             'job_role',
             'job_type',
             'salary',
+            'media',
             'city',
             'latitude',
             'longitude',

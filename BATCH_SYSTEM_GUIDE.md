@@ -53,8 +53,10 @@ The system runs **one unified master batch command (`postergali-alpha`)** that e
 
 ## 3. How to Run Manually
 
+The day-before reminder is sent by Function 1 for **approved** jobs and offers whose `expires_at` is within the next 24 hours. The poster owner's FCM token must be available through their customer phone number, registered device notification record, or an FCM token used as the device ID. Each poster is processed once, tracked by `day_before_expiry_notified_at`.
+
 ### A. Run Safely Without Modifying Data or Sending Push Notifications (Dry-Run)
-Check what the batch would process right now:
+See which eligible posters the batch would process right now:
 ```bash
 php artisan postergali-alpha --dry-run
 ```

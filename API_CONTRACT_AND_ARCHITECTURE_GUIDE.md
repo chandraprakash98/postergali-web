@@ -109,7 +109,11 @@ Retrieve jobs within a radius from the user's location with optional multi-filte
       "view_count": 12,
       "distance": 1.25,
       "created_at": "2026-08-29T10:00:00.000000Z",
-      "expires_at": "2026-09-28T10:00:00.000000Z"
+      "expires_at": "2026-09-28T10:00:00.000000Z",
+      "media": {
+        "images": ["jobs/images/job-image.jpg"],
+        "video": "jobs/videos/job-video.mp4"
+      }
     }
   ],
   "pagination": {
@@ -144,7 +148,7 @@ Submit a new job vacancy poster.
 
 - **Method**: `POST`
 - **Path**: `/api/v1/jobs`
-- **Content-Type**: `application/json`
+- **Content-Type**: `multipart/form-data` when attaching media; otherwise `application/json`
 - **Request Body**:
 ```json
 {
@@ -166,6 +170,8 @@ Submit a new job vacancy poster.
   "customer_id": "CUST_9876543210"
 }
 ```
+- To attach media, send the same fields as `multipart/form-data` and include up to 10 `images[]` files (JPEG, JPG, PNG, or WebP; up to 5 MB each) and/or one `video` file (MP4, MOV, or WebM; up to 50 MB). Media files are stored on the public disk under `jobs/images/` and `jobs/videos/`; the `media` object in API responses contains their relative paths.
+- `GET /api/v1/jobs`, `GET /api/v1/jobs/search`, and `GET /api/v1/jobs/{id}` include `media` in each job object. The offer list/search responses include the same media object shape.
 - **Success Response (`201 Created`)**:
 ```json
 {
