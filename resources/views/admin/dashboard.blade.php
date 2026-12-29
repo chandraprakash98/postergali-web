@@ -93,6 +93,14 @@
         .empty-state{ padding:40px 18px; text-align:center; color:#8b8179; display:none; }
 
         .credit-settings-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-bottom:24px; }
+        .analytics-filters{ display:grid; grid-template-columns:minmax(220px,2fr) repeat(4,minmax(140px,1fr)) auto; gap:12px; align-items:end; background:var(--panel); padding:18px; border-radius:14px; margin-bottom:18px; box-shadow:0 6px 18px rgba(43,30,24,0.04); }
+        .analytics-filters label{ display:block; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#8b8179; margin-bottom:6px; }
+        .analytics-filters input,.analytics-filters select{ width:100%; min-height:40px; padding:8px 10px; border:1px solid #ded5cc; border-radius:8px; background:#fff; color:#302b27; }
+        .analytics-actions{ display:flex; gap:8px; align-items:center; }
+        .analytics-table-wrap{ overflow-x:auto; }
+        .analytics-count{ color:#79706b; font-size:13px; font-weight:700; padding:0 18px 8px; }
+        @media (max-width: 1100px){ .analytics-filters{ grid-template-columns:repeat(3,minmax(140px,1fr)); } }
+        @media (max-width: 650px){ .analytics-filters{ grid-template-columns:1fr; } .analytics-actions{ flex-wrap:wrap; } }
         .logo{ display:flex; align-items:center; margin-bottom:30px; }
         .logo img{ display:block; width:176px; max-width:100%; height:auto; }
         .loading-overlay{ display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; background:rgba(38,30,27,.56); backdrop-filter:blur(3px); }
@@ -143,6 +151,10 @@
                 <a href="{{ route('admin.influencers') }}" class="menu-item {{ ($active ?? null) === 'influencers' ? 'active' : '' }}">
                     <span class="menu-icon">🌟</span>
                     Influencers
+                </a>
+                <a href="{{ route('analytics') }}" class="menu-item {{ ($active ?? null) === 'analytics' ? 'active' : '' }}">
+                    <span class="menu-icon">📈</span>
+                    Analytics
                 </a>
                 <a href="{{ route('admin.ugcReports') }}" class="menu-item {{ ($active ?? null) === 'reports' ? 'active' : '' }}">
                     <span class="menu-icon">🚩</span>
@@ -200,6 +212,9 @@
                     @elseif(($active ?? 'all') === 'influencers')
                         <h2>Influencers</h2>
                         <p>Manage influencer promo codes and registration credits</p>
+                    @elseif(($active ?? 'all') === 'analytics')
+                        <h2>Influencer Onboarding Analytics</h2>
+                        <p>Customer signups attributed to influencer credit coupons</p>
                     @elseif(($active ?? 'all') === 'pricing')
                         <h2>Pricing Info</h2>
                         <p>Manage subscription plans</p>
@@ -214,7 +229,7 @@
                         <p>Overview of all ad listings</p>
                     @endif
                 </div>
-                @if(!in_array(($active ?? 'all'), ['referrals', 'influencers', 'pricing', 'reports', 'credit-settings', 'poster-limit-settings'], true))
+                @if(!in_array(($active ?? 'all'), ['referrals', 'influencers', 'analytics', 'pricing', 'reports', 'credit-settings', 'poster-limit-settings'], true))
                     <div class="type-toggle">
                         <div class="pill">
                             <button id="toggle-jobs" class="active">Jobs</button>
@@ -242,7 +257,97 @@
                     </div>
                 @endif
 
-                @if(($active ?? 'all') === 'reports')
+                @if(($active ?? 'all') === 'analytics')
+                    <div class="table-section">
+                        <form method="GET" action="{{ route('analytics') }}" class="analytics-filters">
+                            <div>
+                                <label for="analytics-search">Search</label>
+                                <input id="analytics-search" type="search" name="q" value="{{ request('q') }}" placeholder="Customer ID, mobile, coupon or influencer">
+                            </div>
+                            <div>
+                                <label for="analytics-coupon">Coupon</label>
+                                <select id="analytics-coupon" name="coupon_code">
+                                    <option value="">All coupons</option>
+                                    @foreach($influencerCoupons as $coupon)
+                                        <option value="{{ $coupon->influencer_bonus_coupon_id }}" @selected(request('coupon_code') === $coupon->influencer_bonus_coupon_id)>
+                                            {{ $coupon->influencer_name }} — {{ $coupon->influencer_bonus_coupon_id }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label for="analytics-status">Coupon status</label>
+                                <select id="analytics-status" name="coupon_status">
+                                    <option value="">All statuses</option>
+                                    <option value="active" @selected(request('coupon_status') === 'active')>Active</option>
+                                    <option value="inactive" @selected(request('coupon_status') === 'inactive')>Inactive</option>
+                                    <option value="missing" @selected(request('coupon_status') === 'missing')>Coupon record missing</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="analytics-from">Onboarded from</label>
+                                <input id="analytics-from" type="date" name="from" value="{{ request('from') }}">
+                            </div>
+                            <div>
+                                <label for="analytics-to">Onboarded to</label>
+                                <input id="analytics-to" type="date" name="to" value="{{ request('to') }}">
+                            </div>
+                            <div class="analytics-actions">
+                                <button type="submit" class="view-btn" style="border:0; cursor:pointer;">Filter</button>
+                                <a href="{{ route('analytics') }}" class="view-btn" style="background:#8b8179;">Reset</a>
+                            </div>
+                        </form>
+
+                        <div class="table-header">
+                            <h3>Influencer Coupon Signups</h3>
+                            <a href="{{ route('analytics.export', request()->query()) }}" class="view-btn">Export Excel CSV</a>
+                        </div>
+                        <div class="analytics-count">{{ number_format($customers->total()) }} matching onboarded users</div>
+
+                        @if($customers->isNotEmpty())
+                            <div class="analytics-table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Customer ID</th>
+                                            <th>Mobile</th>
+                                            <th>Coupon Code</th>
+                                            <th>Influencer</th>
+                                            <th>Coupon Credit</th>
+                                            <th>Coupon Status</th>
+                                            <th>Onboarded At</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($customers as $customer)
+                                            <tr>
+                                                <td>{{ $customer->customer_id }}</td>
+                                                <td>{{ $customer->mobile }}</td>
+                                                <td>{{ $customer->coupon_code }}</td>
+                                                <td>{{ $customer->influencer_name ?: '—' }}</td>
+                                                <td>{{ $customer->coupon_credit !== null ? number_format((float) $customer->coupon_credit, 2) : '—' }}</td>
+                                                <td>
+                                                    @if($customer->coupon_status)
+                                                        <span class="status-badge {{ strtolower($customer->coupon_status) === 'active' ? 'status-active' : 'status-expired' }}">{{ ucfirst($customer->coupon_status) }}</span>
+                                                    @else
+                                                        <span class="status-badge status-expired">Coupon record missing</span>
+                                                    @endif
+                                                </td>
+                                                <td>{{ \Carbon\Carbon::parse($customer->onboarded_at)->format('M d, Y H:i') }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div style="padding:12px 18px;">{{ $customers->links() }}</div>
+                        @else
+                            <div class="empty-state" style="display:block;">
+                                <p>No influencer coupon signups match these filters.</p>
+                            </div>
+                        @endif
+                    </div>
+
+                @elseif(($active ?? 'all') === 'reports')
                     <div class="table-section">
                         <div class="table-header">
                             <h3>Reported Posters</h3>

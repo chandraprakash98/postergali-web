@@ -411,6 +411,129 @@ class AdminAuthController extends Controller
         return $this->renderDashboard('influencers', ['influencers' => $influencers]);
     }
 
+    public function analytics(Request $request)
+    {
+        $customers = $this->influencerOnboardingQuery($request)
+            ->orderByDesc('c.created_at')
+            ->orderBy('c.customer_id')
+            ->paginate(25)
+            ->withQueryString();
+
+        return $this->renderDashboard('analytics', [
+            'customers' => $customers,
+            'influencerCoupons' => BonusCoupon::orderBy('influencer_name')->get([
+                'influencer_bonus_coupon_id',
+                'influencer_name',
+            ]),
+        ]);
+    }
+
+    public function exportAnalytics(Request $request)
+    {
+        $customers = $this->influencerOnboardingQuery($request)
+            ->orderByDesc('c.created_at')
+            ->orderBy('c.customer_id');
+
+        $filename = 'influencer-onboardings-' . now()->format('Ymd-His') . '.csv';
+
+        return response()->streamDownload(function () use ($customers): void {
+            $output = fopen('php://output', 'w');
+            if ($output === false) {
+                throw new \RuntimeException('Unable to open the CSV output stream.');
+            }
+
+            fwrite($output, "\xEF\xBB\xBF");
+            fputcsv($output, [
+                'Customer ID',
+                'Mobile',
+                'Coupon Code',
+                'Influencer Name',
+                'Coupon Credit',
+                'Coupon Status',
+                'Onboarded At',
+            ], ',', '"', '');
+
+            $customers->chunk(500, function ($rows) use ($output): void {
+                foreach ($rows as $customer) {
+                    fputcsv($output, [
+                        $this->spreadsheetSafeValue($customer->customer_id),
+                        $this->spreadsheetSafeValue($customer->mobile),
+                        $this->spreadsheetSafeValue($customer->coupon_code),
+                        $this->spreadsheetSafeValue($customer->influencer_name),
+                        $this->spreadsheetSafeValue($customer->coupon_credit),
+                        $this->spreadsheetSafeValue($customer->coupon_status),
+                        $this->spreadsheetSafeValue($customer->onboarded_at),
+                    ], ',', '"', '');
+                }
+            });
+
+            fclose($output);
+        }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    private function influencerOnboardingQuery(Request $request)
+    {
+        $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'coupon_code' => ['nullable', 'string', 'max:255'],
+            'coupon_status' => ['nullable', Rule::in(['active', 'inactive', 'missing'])],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
+        ]);
+
+        $query = DB::table('customers as c')
+            ->leftJoin('bonus_coupons as bc', 'bc.influencer_bonus_coupon_id', '=', 'c.influencer_bonus_coupon_id')
+            ->select([
+                'c.customer_id',
+                'c.mobile',
+                'c.influencer_bonus_coupon_id as coupon_code',
+                'bc.influencer_name',
+                'bc.bonus_coupon_poster_credit as coupon_credit',
+                'bc.bonus_coupon_status as coupon_status',
+                'bc.id as bonus_coupon_row_id',
+                'c.created_at as onboarded_at',
+            ])
+            ->whereNotNull('c.influencer_bonus_coupon_id')
+            ->whereRaw("TRIM(c.influencer_bonus_coupon_id) <> ''");
+
+        if (!empty($filters['q'])) {
+            $search = trim($filters['q']);
+            $query->where(function ($builder) use ($search): void {
+                $builder->where('c.customer_id', 'like', "%{$search}%")
+                    ->orWhere('c.mobile', 'like', "%{$search}%")
+                    ->orWhere('c.influencer_bonus_coupon_id', 'like', "%{$search}%")
+                    ->orWhere('bc.influencer_name', 'like', "%{$search}%");
+            });
+        }
+
+        if (!empty($filters['coupon_code'])) {
+            $query->where('c.influencer_bonus_coupon_id', $filters['coupon_code']);
+        }
+
+        if (($filters['coupon_status'] ?? null) === 'missing') {
+            $query->whereNull('bc.id');
+        } elseif (!empty($filters['coupon_status'])) {
+            $query->whereRaw('LOWER(bc.bonus_coupon_status) = ?', [$filters['coupon_status']]);
+        }
+
+        if (!empty($filters['from'])) {
+            $query->whereDate('c.created_at', '>=', $filters['from']);
+        }
+
+        if (!empty($filters['to'])) {
+            $query->whereDate('c.created_at', '<=', $filters['to']);
+        }
+
+        return $query;
+    }
+
+    private function spreadsheetSafeValue(mixed $value): string
+    {
+        $value = (string) ($value ?? '');
+
+        return preg_match('/^[\t\r\n ]*[=+\-@]/', $value) ? "'" . $value : $value;
+    }
+
     public function createInfluencer()
     {
         return view('admin.influencers.form', ['influencer' => null]);

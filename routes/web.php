@@ -59,3 +59,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
     });
 });
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/analytics', [AdminAuthController::class, 'analytics'])->name('analytics');
+    Route::get('/analytics/export', [AdminAuthController::class, 'exportAnalytics'])->name('analytics.export');
+});
