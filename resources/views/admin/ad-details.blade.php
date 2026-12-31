@@ -28,6 +28,12 @@
         .menu-item{ color: rgba(255,255,255,0.95); text-decoration:none; padding:12px 14px; border-radius:10px; display:flex; gap:12px; align-items:center; font-weight:600; }
         .menu-item:hover{ background: rgba(255,255,255,0.06); }
         .menu-item.active{ background: rgba(255,255,255,0.12); }
+        .settings-menu > summary{ list-style:none; cursor:pointer; }
+        .settings-menu > summary::-webkit-details-marker{ display:none; }
+        .settings-chevron{ margin-left:auto; transition:transform .2s ease; }
+        .settings-menu[open] .settings-chevron{ transform:rotate(180deg); }
+        .settings-submenu{ display:flex; flex-direction:column; gap:4px; margin:4px 0 0 18px; padding-left:10px; border-left:1px solid rgba(255,255,255,0.2); }
+        .settings-submenu .menu-item{ padding:9px 10px; font-size:13px; }
 
         .main-panel{ flex:1; margin-left:240px; }
         .page-header{ padding:24px 40px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
@@ -119,10 +125,43 @@
                     <span class="menu-icon">✕</span>
                     Expired Ads
                 </a>
-                <a href="{{ route('admin.pricingInfo') }}" class="menu-item {{ ($active ?? '') === 'pricing' ? 'active' : '' }}">
-                    <span class="menu-icon">💰</span>
-                    Pricing Info
-                </a>
+                <details class="settings-menu">
+                    <summary class="menu-item settings-menu-toggle">
+                        <span class="menu-icon">⚙️</span>
+                        Settings
+                        <span class="settings-chevron" aria-hidden="true">⌄</span>
+                    </summary>
+                    <div class="settings-submenu">
+                        <a href="{{ route('admin.pricingInfo') }}" class="menu-item">
+                            <span class="menu-icon">💰</span>
+                            Pricing Info
+                        </a>
+                        <a href="{{ route('admin.referrals') }}" class="menu-item">
+                            <span class="menu-icon">🤝</span>
+                            Referrals
+                        </a>
+                        <a href="{{ route('admin.influencers') }}" class="menu-item">
+                            <span class="menu-icon">🌟</span>
+                            Influencers
+                        </a>
+                        <a href="{{ route('admin.ugcReports') }}" class="menu-item">
+                            <span class="menu-icon">🚩</span>
+                            UGC Reports
+                        </a>
+                        <a href="{{ route('analytics') }}" class="menu-item">
+                            <span class="menu-icon">📈</span>
+                            Analytics
+                        </a>
+                        <a href="{{ route('admin.creditSettings') }}" class="menu-item">
+                            <span class="menu-icon">💳</span>
+                            Credit Settings
+                        </a>
+                        <a href="{{ route('admin.posterLimitSettings') }}" class="menu-item">
+                            <span class="menu-icon">📊</span>
+                            Poster Limit
+                        </a>
+                    </div>
+                </details>
             </div>
         </div>
 

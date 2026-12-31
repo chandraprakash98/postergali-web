@@ -33,6 +33,12 @@
         .menu-item{ color: rgba(255,255,255,0.95); text-decoration:none; padding:12px 14px; border-radius:10px; display:flex; gap:12px; align-items:center; font-weight:600; }
         .menu-item:hover{ background: rgba(255,255,255,0.06); }
         .menu-item.active{ background: rgba(255,255,255,0.12); }
+        .settings-menu > summary{ list-style:none; cursor:pointer; }
+        .settings-menu > summary::-webkit-details-marker{ display:none; }
+        .settings-chevron{ margin-left:auto; transition:transform .2s ease; }
+        .settings-menu[open] .settings-chevron{ transform:rotate(180deg); }
+        .settings-submenu{ display:flex; flex-direction:column; gap:4px; margin:4px 0 0 18px; padding-left:10px; border-left:1px solid rgba(255,255,255,0.2); }
+        .settings-submenu .menu-item{ padding:9px 10px; font-size:13px; }
         /* Batch status mini-widget */
         .batch-widget{ background: rgba(0,0,0,0.18); border-radius:10px; padding:10px 12px; font-size:12px; color:rgba(255,255,255,0.85); display:flex; flex-direction:column; gap:5px; }
         .batch-widget-row{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
@@ -127,6 +133,7 @@
             <div class="logo">
                 <img src="{{ asset('images/primarylogo.png') }}" alt="PosterGali">
             </div>
+            @php($settingsMenuActive = in_array(($active ?? ''), ['pricing', 'referrals', 'influencers', 'reports', 'analytics', 'credit-settings', 'poster-limit-settings'], true))
             <div class="menu-items">
                 <a href="{{ route('admin.allAds') }}" class="menu-item {{ ($active ?? 'all') === 'all' ? 'active' : '' }}">
                     <span class="menu-icon">📋</span>
@@ -148,30 +155,43 @@
                     <span class="menu-icon">✕</span>
                     Expired Ads
                 </a>
-                <a href="{{ route('admin.pricingInfo') }}" class="menu-item {{ ($active ?? null) === 'pricing' ? 'active' : '' }}">
-                    <span class="menu-icon">💰</span>
-                    Pricing Info
-                </a>
-                <a href="{{ route('admin.referrals') }}" class="menu-item {{ ($active ?? null) === 'referrals' ? 'active' : '' }}">
-                    <span class="menu-icon">🤝</span>
-                    Referrals
-                </a>
-                <a href="{{ route('admin.influencers') }}" class="menu-item {{ ($active ?? null) === 'influencers' ? 'active' : '' }}">
-                    <span class="menu-icon">🌟</span>
-                    Influencers
-                </a>
-                <a href="{{ route('admin.ugcReports') }}" class="menu-item {{ ($active ?? null) === 'reports' ? 'active' : '' }}">
-                    <span class="menu-icon">🚩</span>
-                    UGC Reports
-                </a>
-                <a href="{{ route('admin.creditSettings') }}" class="menu-item {{ ($active ?? null) === 'credit-settings' ? 'active' : '' }}">
-                    <span class="menu-icon">💳</span>
-                    Credit Settings
-                </a>
-                <a href="{{ route('admin.posterLimitSettings') }}" class="menu-item {{ ($active ?? null) === 'poster-limit-settings' ? 'active' : '' }}">
-                    <span class="menu-icon">📊</span>
-                    Poster Limit
-                </a>
+                <details class="settings-menu" {{ $settingsMenuActive ? 'open' : '' }}>
+                    <summary class="menu-item settings-menu-toggle {{ $settingsMenuActive ? 'active' : '' }}">
+                        <span class="menu-icon">⚙️</span>
+                        Settings
+                        <span class="settings-chevron" aria-hidden="true">⌄</span>
+                    </summary>
+                    <div class="settings-submenu">
+                        <a href="{{ route('admin.pricingInfo') }}" class="menu-item {{ ($active ?? null) === 'pricing' ? 'active' : '' }}">
+                            <span class="menu-icon">💰</span>
+                            Pricing Info
+                        </a>
+                        <a href="{{ route('admin.referrals') }}" class="menu-item {{ ($active ?? null) === 'referrals' ? 'active' : '' }}">
+                            <span class="menu-icon">🤝</span>
+                            Referrals
+                        </a>
+                        <a href="{{ route('admin.influencers') }}" class="menu-item {{ ($active ?? null) === 'influencers' ? 'active' : '' }}">
+                            <span class="menu-icon">🌟</span>
+                            Influencers
+                        </a>
+                        <a href="{{ route('admin.ugcReports') }}" class="menu-item {{ ($active ?? null) === 'reports' ? 'active' : '' }}">
+                            <span class="menu-icon">🚩</span>
+                            UGC Reports
+                        </a>
+                        <a href="{{ route('analytics') }}" class="menu-item {{ ($active ?? null) === 'analytics' ? 'active' : '' }}">
+                            <span class="menu-icon">📈</span>
+                            Analytics
+                        </a>
+                        <a href="{{ route('admin.creditSettings') }}" class="menu-item {{ ($active ?? null) === 'credit-settings' ? 'active' : '' }}">
+                            <span class="menu-icon">💳</span>
+                            Credit Settings
+                        </a>
+                        <a href="{{ route('admin.posterLimitSettings') }}" class="menu-item {{ ($active ?? null) === 'poster-limit-settings' ? 'active' : '' }}">
+                            <span class="menu-icon">📊</span>
+                            Poster Limit
+                        </a>
+                    </div>
+                </details>
             </div>
             <div class="sidebar-footer">
                 {{-- Batch Status Mini Widget --}}
