@@ -60,6 +60,7 @@
         .stat-card{ background:var(--panel); padding:20px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 6px 18px rgba(43,30,24,0.04); }
         .stat-info h3{ color:#8b8179; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
         .stat-number{ font-size:26px; color:#2f2a26; font-weight:800; }
+        .stat-breakdown{ margin-top:4px; color:#8b8179; font-size:12px; font-weight:600; }
         .stat-icon{ width:54px; height:54px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; }
         .stat-icon.pending{ background:#fff7e6; color:#b77400; }
         .stat-icon.live{ background:#eaf7ef; color:var(--success); }
@@ -69,6 +70,7 @@
         .table-section{ background: transparent; }
         .table-header{ padding:12px 18px 18px 18px; display:flex; justify-content:space-between; align-items:center; }
         .table-header h3{ font-size:16px; color:#2f2a26; font-weight:800; }
+        .table-count{ color:#8b8179; font-size:13px; font-weight:700; }
 
         .type-toggle{ display:flex; align-items:center; gap:8px; }
         .type-toggle .pill{ background: var(--panel); border-radius:999px; padding:6px; display:flex; gap:6px; align-items:center; }
@@ -601,6 +603,7 @@
                             <div class="stat-info">
                                 <h3>Pending Verification</h3>
                                 <div class="stat-number">{{ $stats['pending'] ?? 0 }}</div>
+                                <div class="stat-breakdown">{{ $stats['pending_jobs'] ?? 0 }} {{ ($stats['pending_jobs'] ?? 0) === 1 ? 'job' : 'jobs' }} · {{ $stats['pending_offers'] ?? 0 }} {{ ($stats['pending_offers'] ?? 0) === 1 ? 'offer' : 'offers' }}</div>
                             </div>
                             <div class="stat-icon pending">⏳</div>
                         </div>
@@ -608,6 +611,7 @@
                             <div class="stat-info">
                                 <h3>Live Ads</h3>
                                 <div class="stat-number">{{ $stats['live'] ?? 0 }}</div>
+                                <div class="stat-breakdown">{{ $stats['live_jobs'] ?? 0 }} {{ ($stats['live_jobs'] ?? 0) === 1 ? 'job' : 'jobs' }} · {{ $stats['live_offers'] ?? 0 }} {{ ($stats['live_offers'] ?? 0) === 1 ? 'offer' : 'offers' }}</div>
                             </div>
                             <div class="stat-icon live">✓</div>
                         </div>
@@ -615,6 +619,7 @@
                             <div class="stat-info">
                                 <h3>Rejected Ads</h3>
                                 <div class="stat-number">{{ $stats['rejected'] ?? 0 }}</div>
+                                <div class="stat-breakdown">{{ $stats['rejected_jobs'] ?? 0 }} {{ ($stats['rejected_jobs'] ?? 0) === 1 ? 'job' : 'jobs' }} · {{ $stats['rejected_offers'] ?? 0 }} {{ ($stats['rejected_offers'] ?? 0) === 1 ? 'offer' : 'offers' }}</div>
                             </div>
                             <div class="stat-icon rejected">✕</div>
                         </div>
@@ -622,6 +627,7 @@
                             <div class="stat-info">
                                 <h3>Expired Ads</h3>
                                 <div class="stat-number">{{ $stats['expired'] ?? 0 }}</div>
+                                <div class="stat-breakdown">{{ $stats['expired_jobs'] ?? 0 }} {{ ($stats['expired_jobs'] ?? 0) === 1 ? 'job' : 'jobs' }} · {{ $stats['expired_offers'] ?? 0 }} {{ ($stats['expired_offers'] ?? 0) === 1 ? 'offer' : 'offers' }}</div>
                             </div>
                             <div class="stat-icon expired">⌛</div>
                         </div>
@@ -643,6 +649,9 @@
                                     All Ads
                                 @endif
                             </h3>
+                            <span class="table-count">
+                                Showing {{ count($allAds ?? []) }} ad{{ count($allAds ?? []) === 1 ? '' : 's' }}
+                            </span>
                         </div>
 
                         @if(isset($allAds) && count($allAds) > 0)
@@ -679,7 +688,7 @@
                                 </tbody>
                             </table>
                         @else
-                            <div class="empty-state">
+                            <div class="empty-state" style="display:block;">
                                 <p>No ads found</p>
                             </div>
                         @endif

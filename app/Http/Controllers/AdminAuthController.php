@@ -28,6 +28,7 @@ use App\Services\FirebaseNotificationService;
 use App\Services\FcmTokenResolver;
 use App\Services\PosterPostingLimitService;
 use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -303,7 +304,7 @@ class AdminAuthController extends Controller
 
     public function liveAds()
     {
-        $jobs = Job::where('status', 'approved')->get()->map(fn($job) => [
+        $jobs = $this->liveAdsQuery(Job::query())->get()->map(fn($job) => [
             'id' => 'JOB-' . str_pad($job->id, 3, '0', STR_PAD_LEFT),
             'business_name' => $job->business_name,
             'phone' => $job->phone_number,
@@ -315,7 +316,7 @@ class AdminAuthController extends Controller
             'model_id' => $job->id,
         ]);
 
-        $offers = Offer::where('status', 'approved')->get()->map(fn($offer) => [
+        $offers = $this->liveAdsQuery(Offer::query())->get()->map(fn($offer) => [
             'id' => 'OFF-' . str_pad($offer->id, 3, '0', STR_PAD_LEFT),
             'business_name' => $offer->business_name,
             'phone' => $offer->mobile_number,
@@ -334,7 +335,7 @@ class AdminAuthController extends Controller
 
     public function expiredAds()
     {
-        $jobs = Job::where('status', 'expired')->get()->map(fn($job) => [
+        $jobs = $this->expiredAdsQuery(Job::query())->get()->map(fn($job) => [
             'id' => 'JOB-' . str_pad($job->id, 3, '0', STR_PAD_LEFT),
             'business_name' => $job->business_name,
             'phone' => $job->phone_number,
@@ -346,7 +347,7 @@ class AdminAuthController extends Controller
             'model_id' => $job->id,
         ]);
 
-        $offers = Offer::where('status', 'expired')->get()->map(fn($offer) => [
+        $offers = $this->expiredAdsQuery(Offer::query())->get()->map(fn($offer) => [
             'id' => 'OFF-' . str_pad($offer->id, 3, '0', STR_PAD_LEFT),
             'business_name' => $offer->business_name,
             'phone' => $offer->mobile_number,
@@ -677,7 +678,7 @@ class AdminAuthController extends Controller
             'business_name' => $job->business_name,
             'phone' => $job->phone_number,
             'city' => $job->city,
-            'status' => ucfirst($job->status),
+            'status' => $this->displayAdStatus($job),
             'date' => $job->created_at ? $job->created_at->format('M d, Y') : 'N/A',
             'created_at' => $job->created_at ?? now(),
             'type' => 'Job',
@@ -689,7 +690,7 @@ class AdminAuthController extends Controller
             'business_name' => $offer->business_name,
             'phone' => $offer->mobile_number,
             'city' => $offer->city,
-            'status' => ucfirst($offer->status),
+            'status' => $this->displayAdStatus($offer),
             'date' => $offer->created_at ? $offer->created_at->format('M d, Y') : 'N/A',
             'created_at' => $offer->created_at ?? now(),
             'type' => 'Offer',
@@ -701,12 +702,60 @@ class AdminAuthController extends Controller
 
     private function getStats()
     {
+        $pendingJobs = Job::where('status', 'pending')->count();
+        $pendingOffers = Offer::where('status', 'pending')->count();
+        $liveJobs = $this->liveAdsQuery(Job::query())->count();
+        $liveOffers = $this->liveAdsQuery(Offer::query())->count();
+        $rejectedJobs = Job::where('status', 'rejected')->count();
+        $rejectedOffers = Offer::where('status', 'rejected')->count();
+        $expiredJobs = $this->expiredAdsQuery(Job::query())->count();
+        $expiredOffers = $this->expiredAdsQuery(Offer::query())->count();
+
         return [
-            'pending' => Job::where('status', 'pending')->count() + Offer::where('status', 'pending')->count(),
-            'live' => Job::where('status', 'approved')->count() + Offer::where('status', 'approved')->count(),
-            'rejected' => Job::where('status', 'rejected')->count() + Offer::where('status', 'rejected')->count(),
-            'expired' => Job::where('status', 'expired')->count() + Offer::where('status', 'expired')->count(),
+            'pending' => $pendingJobs + $pendingOffers,
+            'pending_jobs' => $pendingJobs,
+            'pending_offers' => $pendingOffers,
+            'live' => $liveJobs + $liveOffers,
+            'live_jobs' => $liveJobs,
+            'live_offers' => $liveOffers,
+            'rejected' => $rejectedJobs + $rejectedOffers,
+            'rejected_jobs' => $rejectedJobs,
+            'rejected_offers' => $rejectedOffers,
+            'expired' => $expiredJobs + $expiredOffers,
+            'expired_jobs' => $expiredJobs,
+            'expired_offers' => $expiredOffers,
         ];
+    }
+
+    private function liveAdsQuery(Builder $query): Builder
+    {
+        return $query
+            ->where('status', 'approved')
+            ->where(function (Builder $query) {
+                $query->whereNull('expires_at')
+                    ->orWhere('expires_at', '>', now());
+            });
+    }
+
+    private function expiredAdsQuery(Builder $query): Builder
+    {
+        return $query->where(function (Builder $query) {
+            $query->where('status', 'expired')
+                ->orWhere(function (Builder $query) {
+                    $query->where('status', 'approved')
+                        ->whereNotNull('expires_at')
+                        ->where('expires_at', '<=', now());
+                });
+        });
+    }
+
+    private function displayAdStatus(Job|Offer $ad): string
+    {
+        if ($ad->status === 'approved' && $ad->expires_at && $ad->expires_at->lte(now())) {
+            return 'Expired';
+        }
+
+        return ucfirst($ad->status);
     }
 
     private function handleReferralCredit($model): void
