@@ -111,6 +111,10 @@
                     <span class="menu-icon">✓</span>
                     Live Ads
                 </a>
+                <a href="{{ route('admin.rejectedAds') }}" class="menu-item {{ ($active ?? '') === 'rejected' ? 'active' : '' }}">
+                    <span class="menu-icon">✕</span>
+                    Rejected Ads
+                </a>
                 <a href="{{ route('admin.expiredAds') }}" class="menu-item {{ ($active ?? '') === 'expired' ? 'active' : '' }}">
                     <span class="menu-icon">✕</span>
                     Expired Ads

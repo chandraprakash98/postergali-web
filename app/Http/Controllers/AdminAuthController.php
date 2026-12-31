@@ -334,6 +334,37 @@ class AdminAuthController extends Controller
 
     public function expiredAds()
     {
+        $jobs = Job::where('status', 'expired')->get()->map(fn($job) => [
+            'id' => 'JOB-' . str_pad($job->id, 3, '0', STR_PAD_LEFT),
+            'business_name' => $job->business_name,
+            'phone' => $job->phone_number,
+            'city' => $job->city,
+            'status' => 'Expired',
+            'date' => $job->created_at ? $job->created_at->format('M d, Y') : 'N/A',
+            'created_at' => $job->created_at ?? now(),
+            'type' => 'Job',
+            'model_id' => $job->id,
+        ]);
+
+        $offers = Offer::where('status', 'expired')->get()->map(fn($offer) => [
+            'id' => 'OFF-' . str_pad($offer->id, 3, '0', STR_PAD_LEFT),
+            'business_name' => $offer->business_name,
+            'phone' => $offer->mobile_number,
+            'city' => $offer->city,
+            'status' => 'Expired',
+            'date' => $offer->created_at ? $offer->created_at->format('M d, Y') : 'N/A',
+            'created_at' => $offer->created_at ?? now(),
+            'type' => 'Offer',
+            'model_id' => $offer->id,
+        ]);
+
+        $allAds = $jobs->concat($offers)->sortByDesc('created_at')->values();
+
+        return $this->renderDashboard('expired', ['allAds' => $allAds]);
+    }
+
+    public function rejectedAds()
+    {
         $jobs = Job::where('status', 'rejected')->get()->map(fn($job) => [
             'id' => 'JOB-' . str_pad($job->id, 3, '0', STR_PAD_LEFT),
             'business_name' => $job->business_name,
@@ -360,7 +391,7 @@ class AdminAuthController extends Controller
 
         $allAds = $jobs->concat($offers)->sortByDesc('created_at')->values();
 
-        return $this->renderDashboard('expired', ['allAds' => $allAds]);
+        return $this->renderDashboard('rejected', ['allAds' => $allAds]);
     }
 
     public function pricingInfo()
@@ -673,7 +704,8 @@ class AdminAuthController extends Controller
         return [
             'pending' => Job::where('status', 'pending')->count() + Offer::where('status', 'pending')->count(),
             'live' => Job::where('status', 'approved')->count() + Offer::where('status', 'approved')->count(),
-            'expired' => Job::where('status', 'rejected')->count() + Offer::where('status', 'rejected')->count(),
+            'rejected' => Job::where('status', 'rejected')->count() + Offer::where('status', 'rejected')->count(),
+            'expired' => Job::where('status', 'expired')->count() + Offer::where('status', 'expired')->count(),
         ];
     }
 

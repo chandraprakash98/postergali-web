@@ -56,13 +56,14 @@
         .page-subtitle{ color:#8b8179; margin-bottom:20px; }
         .view-btn{ background: var(--success); color:#fff; padding:8px 10px; min-width:80px; display:inline-flex; align-items:center; justify-content:center; border-radius:20px; text-decoration:none; font-weight:700; white-space:nowrap; }
 
-        .stats-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:28px; }
+        .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:28px; }
         .stat-card{ background:var(--panel); padding:20px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 6px 18px rgba(43,30,24,0.04); }
         .stat-info h3{ color:#8b8179; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
         .stat-number{ font-size:26px; color:#2f2a26; font-weight:800; }
         .stat-icon{ width:54px; height:54px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; }
         .stat-icon.pending{ background:#fff7e6; color:#b77400; }
         .stat-icon.live{ background:#eaf7ef; color:var(--success); }
+        .stat-icon.rejected{ background:#fdecea; color:var(--danger); }
         .stat-icon.expired{ background:#fdecea; color:var(--danger); }
 
         .table-section{ background: transparent; }
@@ -84,6 +85,7 @@
         .status-badge{ padding:6px 12px; border-radius:999px; font-weight:700; font-size:12px; }
         .status-pending{ background:#fff7e6; color:#b77400; }
         .status-live{ background:#eaf7ef; color:var(--success); }
+        .status-rejected{ background:#fdecea; color:var(--danger); }
         .status-expired{ background:#fdecea; color:var(--danger); }
         .status-active{ background:#eaf7ef; color:var(--success); }
         .status-success{ background:#eaf7ef; color:var(--success); }
@@ -135,6 +137,10 @@
                 <a href="{{ route('admin.liveAds') }}" class="menu-item {{ ($active ?? null) === 'live' ? 'active' : '' }}">
                     <span class="menu-icon">✓</span>
                     Live Ads
+                </a>
+                <a href="{{ route('admin.rejectedAds') }}" class="menu-item {{ ($active ?? null) === 'rejected' ? 'active' : '' }}">
+                    <span class="menu-icon">✕</span>
+                    Rejected Ads
                 </a>
                 <a href="{{ route('admin.expiredAds') }}" class="menu-item {{ ($active ?? null) === 'expired' ? 'active' : '' }}">
                     <span class="menu-icon">✕</span>
@@ -607,10 +613,17 @@
                         </div>
                         <div class="stat-card">
                             <div class="stat-info">
+                                <h3>Rejected Ads</h3>
+                                <div class="stat-number">{{ $stats['rejected'] ?? 0 }}</div>
+                            </div>
+                            <div class="stat-icon rejected">✕</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
                                 <h3>Expired Ads</h3>
                                 <div class="stat-number">{{ $stats['expired'] ?? 0 }}</div>
                             </div>
-                            <div class="stat-icon expired">✕</div>
+                            <div class="stat-icon expired">⌛</div>
                         </div>
                     </div>
 
@@ -622,6 +635,8 @@
                                     Pending Ads
                                 @elseif(($active ?? null) === 'live')
                                     Live Ads
+                                @elseif(($active ?? null) === 'rejected')
+                                    Rejected Ads
                                 @elseif(($active ?? null) === 'expired')
                                     Expired Ads
                                 @else

@@ -34,6 +34,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('all-ads', [AdminAuthController::class, 'allAds'])->name('allAds');
         Route::get('pending-ads', [AdminAuthController::class, 'pendingAds'])->name('pendingAds');
         Route::get('live-ads', [AdminAuthController::class, 'liveAds'])->name('liveAds');
+        Route::get('rejected-ads', [AdminAuthController::class, 'rejectedAds'])->name('rejectedAds');
         Route::get('expired-ads', [AdminAuthController::class, 'expiredAds'])->name('expiredAds');
         Route::get('pricing-info', [AdminAuthController::class, 'pricingInfo'])->name('pricingInfo');
         Route::get('plans/create', [AdminAuthController::class, 'createPlan'])->name('plans.create');
