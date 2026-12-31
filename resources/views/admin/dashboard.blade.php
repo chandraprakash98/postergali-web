@@ -603,7 +603,19 @@
                             <div class="stat-info">
                                 <h3>Pending Verification</h3>
                                 <div class="stat-number">{{ $stats['pending'] ?? 0 }}</div>
-                                <div class="stat-breakdown">{{ $stats['pending_jobs'] ?? 0 }} {{ ($stats['pending_jobs'] ?? 0) === 1 ? 'job' : 'jobs' }} · {{ $stats['pending_offers'] ?? 0 }} {{ ($stats['pending_offers'] ?? 0) === 1 ? 'offer' : 'offers' }}</div>
+                                @if(($stats['pending_jobs'] ?? 0) > 0 || ($stats['pending_offers'] ?? 0) > 0)
+                                    <div class="stat-breakdown">
+                                        @if(($stats['pending_jobs'] ?? 0) > 0)
+                                            <span>{{ $stats['pending_jobs'] }} {{ $stats['pending_jobs'] === 1 ? 'job' : 'jobs' }}</span>
+                                        @endif
+                                        @if(($stats['pending_jobs'] ?? 0) > 0 && ($stats['pending_offers'] ?? 0) > 0)
+                                            <span> · </span>
+                                        @endif
+                                        @if(($stats['pending_offers'] ?? 0) > 0)
+                                            <span>{{ $stats['pending_offers'] }} {{ $stats['pending_offers'] === 1 ? 'offer' : 'offers' }}</span>
+                                        @endif
+                                    </div>
+                                @endif
                             </div>
                             <div class="stat-icon pending">⏳</div>
                         </div>
@@ -611,7 +623,19 @@
                             <div class="stat-info">
                                 <h3>Live Ads</h3>
                                 <div class="stat-number">{{ $stats['live'] ?? 0 }}</div>
-                                <div class="stat-breakdown">{{ $stats['live_jobs'] ?? 0 }} {{ ($stats['live_jobs'] ?? 0) === 1 ? 'job' : 'jobs' }} · {{ $stats['live_offers'] ?? 0 }} {{ ($stats['live_offers'] ?? 0) === 1 ? 'offer' : 'offers' }}</div>
+                                @if(($stats['live_jobs'] ?? 0) > 0 || ($stats['live_offers'] ?? 0) > 0)
+                                    <div class="stat-breakdown">
+                                        @if(($stats['live_jobs'] ?? 0) > 0)
+                                            <span>{{ $stats['live_jobs'] }} {{ $stats['live_jobs'] === 1 ? 'job' : 'jobs' }}</span>
+                                        @endif
+                                        @if(($stats['live_jobs'] ?? 0) > 0 && ($stats['live_offers'] ?? 0) > 0)
+                                            <span> · </span>
+                                        @endif
+                                        @if(($stats['live_offers'] ?? 0) > 0)
+                                            <span>{{ $stats['live_offers'] }} {{ $stats['live_offers'] === 1 ? 'offer' : 'offers' }}</span>
+                                        @endif
+                                    </div>
+                                @endif
                             </div>
                             <div class="stat-icon live">✓</div>
                         </div>
@@ -619,7 +643,19 @@
                             <div class="stat-info">
                                 <h3>Rejected Ads</h3>
                                 <div class="stat-number">{{ $stats['rejected'] ?? 0 }}</div>
-                                <div class="stat-breakdown">{{ $stats['rejected_jobs'] ?? 0 }} {{ ($stats['rejected_jobs'] ?? 0) === 1 ? 'job' : 'jobs' }} · {{ $stats['rejected_offers'] ?? 0 }} {{ ($stats['rejected_offers'] ?? 0) === 1 ? 'offer' : 'offers' }}</div>
+                                @if(($stats['rejected_jobs'] ?? 0) > 0 || ($stats['rejected_offers'] ?? 0) > 0)
+                                    <div class="stat-breakdown">
+                                        @if(($stats['rejected_jobs'] ?? 0) > 0)
+                                            <span>{{ $stats['rejected_jobs'] }} {{ $stats['rejected_jobs'] === 1 ? 'job' : 'jobs' }}</span>
+                                        @endif
+                                        @if(($stats['rejected_jobs'] ?? 0) > 0 && ($stats['rejected_offers'] ?? 0) > 0)
+                                            <span> · </span>
+                                        @endif
+                                        @if(($stats['rejected_offers'] ?? 0) > 0)
+                                            <span>{{ $stats['rejected_offers'] }} {{ $stats['rejected_offers'] === 1 ? 'offer' : 'offers' }}</span>
+                                        @endif
+                                    </div>
+                                @endif
                             </div>
                             <div class="stat-icon rejected">✕</div>
                         </div>
@@ -627,7 +663,19 @@
                             <div class="stat-info">
                                 <h3>Expired Ads</h3>
                                 <div class="stat-number">{{ $stats['expired'] ?? 0 }}</div>
-                                <div class="stat-breakdown">{{ $stats['expired_jobs'] ?? 0 }} {{ ($stats['expired_jobs'] ?? 0) === 1 ? 'job' : 'jobs' }} · {{ $stats['expired_offers'] ?? 0 }} {{ ($stats['expired_offers'] ?? 0) === 1 ? 'offer' : 'offers' }}</div>
+                                @if(($stats['expired_jobs'] ?? 0) > 0 || ($stats['expired_offers'] ?? 0) > 0)
+                                    <div class="stat-breakdown">
+                                        @if(($stats['expired_jobs'] ?? 0) > 0)
+                                            <span>{{ $stats['expired_jobs'] }} {{ $stats['expired_jobs'] === 1 ? 'job' : 'jobs' }}</span>
+                                        @endif
+                                        @if(($stats['expired_jobs'] ?? 0) > 0 && ($stats['expired_offers'] ?? 0) > 0)
+                                            <span> · </span>
+                                        @endif
+                                        @if(($stats['expired_offers'] ?? 0) > 0)
+                                            <span>{{ $stats['expired_offers'] }} {{ $stats['expired_offers'] === 1 ? 'offer' : 'offers' }}</span>
+                                        @endif
+                                    </div>
+                                @endif
                             </div>
                             <div class="stat-icon expired">⌛</div>
                         </div>
@@ -793,17 +841,24 @@ document.addEventListener('DOMContentLoaded', function(){
     const overlay = document.getElementById('adminLoadingOverlay');
     if (!overlay) return;
 
+    const setOverlayActive = (active) => {
+        overlay.classList.toggle('active', active);
+        overlay.setAttribute('aria-hidden', String(!active));
+    };
+
+    window.addEventListener('pageshow', () => setOverlayActive(false));
+
     document.addEventListener('click', (event) => {
         const link = event.target.closest('a[href]');
         if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
         const url = new URL(link.href, window.location.href);
         if (url.origin === window.location.origin && url.href !== window.location.href) {
-            overlay.classList.add('active');
+            setOverlayActive(true);
         }
     });
 
     document.addEventListener('submit', (event) => {
-        if (!event.defaultPrevented) overlay.classList.add('active');
+        if (!event.defaultPrevented) setOverlayActive(true);
     });
 })();
 </script>

@@ -59,10 +59,10 @@ class AdminPosterStatusDashboardTest extends TestCase
         ];
         $allPosters = array_merge(...array_values($postersByStatus));
         $breakdownsByStatus = [
-            'pending' => '1 job · 1 offer',
-            'live' => '1 job · 1 offer',
-            'rejected' => '1 job · 1 offer',
-            'expired' => '2 jobs · 2 offers',
+            'pending' => ['1 job', '1 offer'],
+            'live' => ['1 job', '1 offer'],
+            'rejected' => ['1 job', '1 offer'],
+            'expired' => ['2 jobs', '2 offers'],
         ];
 
         foreach ($routes as $status => $route) {
@@ -83,7 +83,9 @@ class AdminPosterStatusDashboardTest extends TestCase
                 "{$status} list should render every matching poster."
             );
             $response->assertSee("Showing {$expectedCount} ad" . ($expectedCount === 1 ? '' : 's'));
-            $response->assertSee($breakdownsByStatus[$status]);
+            foreach ($breakdownsByStatus[$status] as $breakdown) {
+                $response->assertSee($breakdown);
+            }
 
             preg_match_all('/<div class="stat-number">(\d+)<\/div>/', $content, $matches);
             $this->assertSame(['2', '2', '2', '4'], $matches[1], 'Status summary counts should match stored posters.');
@@ -105,7 +107,27 @@ class AdminPosterStatusDashboardTest extends TestCase
             ->assertOk()
             ->assertSee('Showing 0 ads')
             ->assertSee('No ads found')
-            ->assertSee('class="empty-state" style="display:block;"', false);
+            ->assertSee('class="empty-state" style="display:block;"', false)
+            ->assertDontSee('class="stat-breakdown"', false);
+    }
+
+    public function test_zero_job_or_offer_breakdown_is_hidden(): void
+    {
+        Carbon::setTestNow('2026-12-31 12:00:00');
+        $admin = User::factory()->create(['is_admin' => true]);
+        $plan = Plan::create([
+            'plan_title' => 'Basic Plan',
+            'duration' => '30 days',
+            'price' => 499,
+        ]);
+        $this->createJob($plan, 'Rejected Job Poster', 'rejected');
+
+        $this->actingAs($admin)
+            ->get(route('admin.rejectedAds'))
+            ->assertOk()
+            ->assertSee('1 job')
+            ->assertDontSee('0 offers')
+            ->assertDontSee(' · ');
     }
 
     private function createJob(Plan $plan, string $businessName, string $status, ?Carbon $expiresAt = null): void
